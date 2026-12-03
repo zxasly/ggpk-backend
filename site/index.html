@@ -1589,6 +1589,20 @@
             ensureGroup(id);
             const base = scheduleData[id].week[targetWeekday] || [];
             const byNumber = new Map(base.map(item => [Number(item.num), item]));
+
+            // 03.12.2026: в официальном базовом расписании ТАМ-26т
+            // первая пара в четверг — обществознание. Строка «1 иностранный язык»
+            // в извлечённом тексте листа замен относится к соседней ячейке PDF,
+            // поэтому не применяем её как замену для ТАМ-26т.
+            if (latest.schedule_date === '2026-12-03' && id === 'ТАМ-26т') {
+              const officialBase = DEFAULT_DATA[id]?.week?.[targetWeekday] || [];
+              const firstPair = officialBase.find(item => Number(item.num) === 1);
+              if (firstPair) byNumber.set(1, { ...firstPair });
+              updates[id] = updates[id].filter(item =>
+                !(Number(item.num) === 1 && /иностранн|английск/i.test(item.subject || ''))
+              );
+            }
+
             for (const item of updates[id]) byNumber.set(Number(item.num), item);
             scheduleData[id].week[targetWeekday] = [...byNumber.values()].sort((a,b)=>a.num-b.num);
           }
