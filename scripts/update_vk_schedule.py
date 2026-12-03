@@ -18,7 +18,7 @@ STATE = DATA / "latest.json"
 PDF_OUT = DATA / "latest.pdf"
 GROUP_ID = 216202806
 API_VERSION = "5.199"
-FILENAME_RE = re.compile(r"^\d{2}_\d{2}_\d{4}\.pdf$", re.I)
+FILENAME_DATE_RE = re.compile(r"(?<!\d)(\d{1,2})[._-](\d{1,2})(?:[._-](20\d{2}))?(?!\d)")
 
 
 def load_state():
@@ -35,8 +35,21 @@ def get_pdf_attachments(post):
             title = str(doc.get("title") or "").strip()
             url = doc.get("url")
             ext = str(doc.get("ext") or "").lower()
-            if url and (ext == "pdf" or title.lower().endswith(".pdf")) and FILENAME_RE.fullmatch(title):
-                yield title, url
+            if not url or not (ext == "pdf" or title.lower().endswith(".pdf")):
+                continue
+            match = FILENAME_DATE_RE.search(title)
+            if not match:
+                print(f"PDF skipped (no date in title): {title}")
+                continue
+            day, month, year = match.groups()
+            day, month = int(day), int(month)
+            year = int(year) if year else datetime.now(timezone.utc).year
+            try:
+                schedule_date = datetime(year, month, day, tzinfo=timezone.utc)
+            except ValueError:
+                print(f"PDF skipped (invalid date in title): {title}")
+                continue
+            yield title, url, schedule_date
 
 
 def main():
@@ -63,14 +76,14 @@ def main():
         posts = payload.get("response", {}).get("items", [])
         candidates = []
         for post in posts:
-            for title, url in get_pdf_attachments(post):
-                candidates.append((int(post.get("date") or 0), post, title, url))
+            for title, url, schedule_date in get_pdf_attachments(post):
+                candidates.append((schedule_date.timestamp(), int(post.get("date") or 0), post, title, url))
         if not candidates:
             print("No dated PDF attachments found in the latest 50 wall posts.")
             return 0
 
-        candidates.sort(key=lambda row: row[0], reverse=True)
-        post_date, post, filename, pdf_url = candidates[0]
+        candidates.sort(key=lambda row: (row[0], row[1]), reverse=True)
+        schedule_timestamp, post_timestamp, post, filename, pdf_url = candidates[0]
         downloaded = requests.get(pdf_url, timeout=60, headers={"User-Agent": "GGPK-Schedule/1.0"})
         downloaded.raise_for_status()
         content = downloaded.content
@@ -100,13 +113,14 @@ def main():
             "filename": filename,
             "post_id": post.get("id"),
             "post_url": f"https://vk.ru/wall-{GROUP_ID}_{post.get('id')}",
-            "post_date": datetime.fromtimestamp(post_date, timezone.utc).isoformat(),
+            "schedule_date": datetime.fromtimestamp(schedule_timestamp, timezone.utc).date().isoformat(),
+            "post_date": datetime.fromtimestamp(post_timestamp, timezone.utc).isoformat(),
             "checked_at": datetime.now(timezone.utc).isoformat(),
             "groups_found": groups_found,
             "text": extracted[:100000],
         }
         STATE.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Imported {filename}; recognized groups: {len(groups_found)}.")
+        print(f"Imported {filename} (schedule date {result['schedule_date']}); recognized groups: {len(groups_found)}.")
         return 0
     except Exception as exc:
         print(f"VK import skipped due to an error: {exc}", file=sys.stderr)
