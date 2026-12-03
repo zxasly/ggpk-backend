@@ -1563,7 +1563,7 @@
           if (!response.ok) return;
           const latest = await response.json();
           const filename = String(latest.filename || '');
-          if (!/^\\d{2}_\\d{2}_\\d{4}\\.pdf$/i.test(filename) || !latest.text) return;
+          if (!/^\d{2}_\d{2}_\d{4}\.pdf$/i.test(filename) || !latest.text) return;
           const importedHash = localStorageSafe('ggpk_vk_imported_hash');
           if (latest.hash && latest.hash === importedHash) return;
           const updates = parseVkPost(latest.text);
