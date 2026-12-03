@@ -75,11 +75,20 @@ def main():
             raise RuntimeError(f"VK API {err.get('error_code')}: {err.get('error_msg')}")
         posts = payload.get("response", {}).get("items", [])
         candidates = []
+        pdf_seen = 0
         for post in posts:
+            for attachment in post.get("attachments", []):
+                if attachment.get("type") == "doc":
+                    doc = attachment.get("doc") or {}
+                    title = str(doc.get("title") or "").strip()
+                    ext = str(doc.get("ext") or "").lower()
+                    if ext == "pdf" or title.lower().endswith(".pdf"):
+                        pdf_seen += 1
+                        print(f"VK PDF found: {title!r}; post_id={post.get('id')}")
             for title, url, schedule_date in get_pdf_attachments(post):
                 candidates.append((schedule_date.timestamp(), int(post.get("date") or 0), post, title, url))
         if not candidates:
-            print("No dated PDF attachments found in the latest 50 wall posts.")
+            print(f"No dated PDF attachments found in latest 50 wall posts; PDF attachments seen: {pdf_seen}.")
             return 0
 
         candidates.sort(key=lambda row: (row[0], row[1]), reverse=True)
