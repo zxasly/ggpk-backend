@@ -105,7 +105,10 @@ def main():
             upcoming = [row for row in candidates
                         if datetime.fromtimestamp(row[0], timezone.utc).date() > college_today]
             chosen_pool = upcoming if upcoming else candidates
-        chosen_pool.sort(key=lambda row: (row[0], row[1]), reverse=False if today_candidates else True)
+        if today_candidates:
+            chosen_pool.sort(key=lambda row: row[1], reverse=True)
+        else:
+            chosen_pool.sort(key=lambda row: (row[0], row[1]), reverse=False)
         schedule_timestamp, post_timestamp, post, filename, pdf_url = chosen_pool[0]
         downloaded = requests.get(pdf_url, timeout=60, headers={"User-Agent": "GGPK-Schedule/1.0"})
         downloaded.raise_for_status()
