@@ -1573,6 +1573,10 @@
           const scheduleDay = new Date(Number(dateParts[1]), Number(dateParts[2])-1, Number(dateParts[3]));
           const weekdayNames = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
           const targetWeekday = weekdayNames[scheduleDay.getDay()];
+          const deviceToday = new Date();
+          if (scheduleDay.getFullYear() !== deviceToday.getFullYear() ||
+              scheduleDay.getMonth() !== deviceToday.getMonth() ||
+              scheduleDay.getDate() !== deviceToday.getDate()) return;
           const importedHash = localStorageSafe('ggpk_vk_imported_hash');
           if (latest.hash && latest.hash === importedHash) return;
           const updates = parseVkPost(latest.text);
