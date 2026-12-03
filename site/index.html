@@ -263,7 +263,7 @@
     <footer class="border-t border-slate-200 dark:border-slate-800/80 py-4 mt-8 text-center text-xs text-slate-500 dark:text-slate-400">
         <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
             <span>ОГАПОУ «Губкинский горно-политехнический колледж» • 1 семестр 2026–2027</span>
-            <span>Дежурство (17.11): Столовая — ОБ-25т • Школьная — ТЭМ-26т • Мичурина — СП-24т</span>
+            <span>Актуальные изменения публикуются в официальной группе ВК</span>
         </div>
     </footer>
 
@@ -391,7 +391,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <button type="button" id="restoreDefault1711Btn"
                     class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
-                    Восстановить исходные данные
+                    Сбросить локальные изменения
                 </button>
                 <div class="flex items-center gap-2 ml-auto">
                     <button type="button" id="cancelVkImportBtn"
@@ -1429,10 +1429,16 @@
         ensureGroup(currentGroup);
         const container = $('scheduleContainer');
         const data = scheduleData[currentGroup];
-        const dayNames = currentView==='today' ? ['Сегодня • 17.11.2026'] : DAYS;
+        const today = new Date();
+        const weekdayNames = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+        const weekday = weekdayNames[today.getDay()];
+        const todayTitle = 'Сегодня • ' + today.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
         let html = '';
         if (currentView==='today') {
-          html += renderDayCard('Сегодня • Вторник, 17 ноября', data.today || [], 'today');
+          const lessons = data.week[weekday] || [];
+          html = lessons.length
+            ? renderDayCard(todayTitle, lessons, weekday)
+            : '<div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">Для группы ' + currentGroup + ' пока нет расписания на ' + weekday.toLowerCase() + '. Проверь публикации колледжа во ВК.</div>';
         } else {
           const entries = DAYS.filter(day => Array.isArray(data.week[day]) && data.week[day].length);
           if (!entries.length) {
@@ -1501,46 +1507,30 @@
       function toMins(t){const [h,m]=t.split(':').map(Number);return h*60+m;}
 
       function parseVkPost(text) {
-        const normalized = text.replace(/\r/g,'').replace(/[–—]/g,'-');
         const ids = GROUPS_CATALOG.map(g=>g.id).sort((a,b)=>b.length-a.length);
-        const lines = normalized.split('\n');
-        const blocks = [];
-        let active = null;
+        const esc = value => value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+        const updates = {}; let active = null; let lastLesson = null;
+        const lines = text.replace(/\r/g,'').replace(/[–—]/g,'-').split('\n');
         for (const raw of lines) {
-          const line = raw.trim();
-          const found = ids.find(id => new RegExp('^'+id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:$|\\s|:)','i').test(line));
-          if (found) {
-            active = {id:found, lessons:[]};
-            blocks.push(active);
-            continue;
-          }
-          if (active && line) active.lessons.push(line);
+          const line = raw.trim(); if (!line) continue;
+          const group = ids.find(id => new RegExp('^'+esc(id)+'(?:\\s+|$)','i').test(line));
+          if (group) { active=group; updates[active] ||= []; lastLesson=null; const tail=line.slice(group.length).trim(); if(tail) processLesson(tail); continue; }
+          if (active) processLesson(line);
         }
-        const updates = {};
-        for (const block of blocks) {
-          const lessons = [];
-          for (const line of block.lessons) {
-            const m = line.match(/(?:^|\s)([1-5])\s*(?:пара)?\s*[-:.)]\s*(.*)$/i);
-            if (!m) continue;
-            const num = Number(m[1]);
-            const rest = m[2].trim();
-            if (!rest) continue;
-            const cancelled = /^(нет|отмена|отменена|не будет)/i.test(rest);
-            const roomMatch = rest.match(/\b(\d{1,2}-\d{1,2}[ШММ]?|\d{2,3}[ШММ]?|с\/з\s*[ШММ]?)\s*$/i);
-            const room = roomMatch ? roomMatch[1] : '';
-            let body = room ? rest.slice(0,roomMatch.index).trim() : rest;
-            const teacherMatch = body.match(/(?:^|\s)([А-ЯЁ][а-яё-]+(?:-[А-ЯЁ][а-яё-]+)?\s+[А-ЯЁ]\.[А-ЯЁ]\.)$/);
-            const teacher = teacherMatch ? teacherMatch[1] : '';
-            const subject = teacher ? body.slice(0,teacherMatch.index).trim() : body;
-            lessons.push({
-              num, status:cancelled?'cancelled':'replacement',
-              subject:cancelled?(rest.startsWith('Нет')?rest:'Нет (отменена)'):subject||rest,
-              teacher:teacher||'—', room:room||'—',
-              note:'Импортировано из поста ВК'
-            });
-          }
-          if (lessons.length) updates[block.id] = lessons;
+        function processLesson(line) {
+          const m=line.match(/^([1-5])(?:\\s+пара)?\\s+(.*)$/i);
+          if(m) {
+            const num=Number(m[1]), rest=m[2].trim(); if(!rest)return;
+            const cancelled=/^(нет|отмена|отменена|не будет)/i.test(rest);
+            const rm=rest.match(/(?:^|\\s)(\\d{1,2}-\\d{1,2}[ШМ]?|\\d{2,3}[ШМ]?|с\\/з\\s*[ШМ]?)\\s*$/i);
+            const room=rm?rm[1].trim():''; let body=room?rest.slice(0,rm.index).trim():rest;
+            const tm=body.match(/(?:^|\\s)([А-ЯЁ][а-яё-]+(?:-[А-ЯЁ][а-яё-]+)?\\s+[А-ЯЁ]\\.[А-ЯЁ]\\.)$/);
+            const teacher=tm?tm[1].trim():''; const subject=teacher?body.slice(0,tm.index).trim():body;
+            lastLesson={num,status:cancelled?'cancelled':'replacement',subject:cancelled?(rest.startsWith('Нет')?rest:'Нет (отменена)'):(subject||rest),teacher:teacher||'—',room:room||'—',note:'Изменение из официального PDF ВК'};
+            updates[active].push(lastLesson);
+          } else if(lastLesson && !/^(группа|№ пары|наименование|ф\\.и\\.о\\.|ауд\\.|занятия|изменения|расписание|на \\d)/i.test(line)) { lastLesson.subject=(lastLesson.subject+' '+line).trim(); }
         }
+        for(const id of Object.keys(updates)){const seen=new Set();updates[id]=updates[id].filter(x=>{if(seen.has(x.num))return false;seen.add(x.num);return true;});if(!updates[id].length)delete updates[id];}
         return updates;
       }
       function openVkImport() { $('vkImportModal').classList.remove('hidden'); }
@@ -1567,7 +1557,12 @@
           if (!response.ok) return;
           const latest = await response.json();
           const filename = String(latest.filename || '');
-          if (!/^\d{2}_\d{2}_\d{4}\.pdf$/i.test(filename) || !latest.text) return;
+          if (!/\.pdf$/i.test(filename) || !latest.text) return;
+          const dateParts = String(latest.schedule_date || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          if (!dateParts) return;
+          const scheduleDay = new Date(Number(dateParts[1]), Number(dateParts[2])-1, Number(dateParts[3]));
+          const weekdayNames = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+          const targetWeekday = weekdayNames[scheduleDay.getDay()];
           const importedHash = localStorageSafe('ggpk_vk_imported_hash');
           if (latest.hash && latest.hash === importedHash) return;
           const updates = parseVkPost(latest.text);
@@ -1578,12 +1573,15 @@
           }
           for (const id of groups) {
             ensureGroup(id);
-            scheduleData[id].today = updates[id];
+            const base = scheduleData[id].week[targetWeekday] || [];
+            const byNumber = new Map(base.map(item => [Number(item.num), item]));
+            for (const item of updates[id]) byNumber.set(Number(item.num), item);
+            scheduleData[id].week[targetWeekday] = [...byNumber.values()].sort((a,b)=>a.num-b.num);
           }
           saveData();
           if (latest.hash) save('ggpk_vk_imported_hash', latest.hash);
           renderSchedule();
-          toast('Обновления из ВК: ' + groups.length + ' групп (' + filename + ')');
+          toast('Изменения на ' + scheduleDay.toLocaleDateString('ru-RU') + ': ' + groups.length + ' групп');
         } catch (e) {
           console.warn('Автообновление расписания:', e);
         }
@@ -1610,7 +1608,9 @@
       $('tabWeek').addEventListener('click',()=>{currentView='week';$('tabWeek').className='flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-700 text-brand-600 dark:text-white shadow-sm';$('tabToday').className='flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400';renderSchedule();});
       $('editToggleBtn').addEventListener('click',()=>{editMode=!editMode;$('editBanner').classList.toggle('hidden',!editMode);$('editToggleBtn').classList.toggle('border-amber-400',editMode);renderSchedule();});
       $('addLessonBtn').addEventListener('click',()=>{
-        $('editDayKey').value='today';$('editIndex').value='-1';$('editDaySelect').value='today';$('editPairNum').value='1';$('editStatus').value='normal';$('editSubject').value='';$('editTeacher').value='';$('editRoom').value='';$('editNote').value='';$('editModalTitle').textContent='Добавить пару';$('deleteLessonBtn').classList.add('hidden');$('editModal').classList.remove('hidden');
+        const names=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+        const todayKey=names[new Date().getDay()];
+        $('editDayKey').value=todayKey;$('editIndex').value='-1';$('editDaySelect').value=todayKey;$('editPairNum').value='1';$('editStatus').value='normal';$('editSubject').value='';$('editTeacher').value='';$('editRoom').value='';$('editNote').value='';$('editModalTitle').textContent='Добавить пару';$('deleteLessonBtn').classList.add('hidden');$('editModal').classList.remove('hidden');
       });
       $('resetChangesBtn').addEventListener('click',()=>{if(confirm('Сбросить все локальные изменения и восстановить исходное расписание?')){scheduleData=clone(DEFAULT_DATA);saveData();renderSchedule();toast('Исходные данные восстановлены');}});
       $('openBellsBtn').addEventListener('click',()=>{$('bellsModal').classList.remove('hidden');renderBells();});
