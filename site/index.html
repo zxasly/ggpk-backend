@@ -1,36 +1,1648 @@
-<!doctype html>
-<html lang="ru">
+<!DOCTYPE html>
+<html lang="ru" class="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Расписание ГГПК</title>
-<style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#101827;color:#eef3ff}
-*{box-sizing:border-box}body{margin:0;padding:24px;min-height:100vh;background:radial-gradient(circle at 15% 0,#24436b 0,transparent 42%),#101827}
-main{max-width:760px;margin:6vh auto;background:#192538;border:1px solid #31425d;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 20px 70px #0005}
-h1{font-size:clamp(28px,6vw,42px);margin:0 0 10px}p{line-height:1.6;color:#c5d2e8}
-a{color:#9bc5ff}.pill{display:inline-block;padding:7px 12px;border-radius:99px;background:#244b42;color:#a8f0d2;font-size:13px}
-.card{margin-top:22px;padding:18px;border-radius:16px;background:#111c2c;border:1px solid #31425d}
-button{border:0;border-radius:12px;padding:12px 16px;background:#8dbbff;color:#102039;font-weight:700;font-size:15px}
-small{color:#9aabc5}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание ОГАПОУ «ГГПК» — 1 семестр 2026–2027</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Плавные переходы и скрытие полосы прокрутки для чипов */
+        * {
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-schedule {
+            animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
 </head>
-<body><main>
-<span class="pill">Бесплатная публикация GitHub Pages</span>
-<h1>Расписание ГГПК</h1>
-<p>Страница расписания учебных групп. Новые опубликованные PDF будут отображаться здесь после настройки автоматического источника данных.</p>
-<div class="card" id="status">Проверяем наличие последнего расписания…</div>
-<p><a href="https://vk.com/public216202806" target="_blank" rel="noopener">Открыть официальную группу ВКонтакте</a></p>
-<small>Сайт размещён на GitHub Pages. Платный хостинг не требуется.</small>
-</main>
-<script>
-fetch('./latest.json').then(r=>r.ok?r.json():null).then(data=>{
- const el=document.getElementById('status');
- if(!data){el.textContent='Данные последнего расписания пока не опубликованы.';return;}
- if(data.pdf){el.innerHTML='<strong>Последний PDF:</strong> <a href="'+data.pdf+'">Открыть расписание</a>';}
- else if(data.message){el.textContent=data.message;}
- else{el.textContent='Данные расписания пока не опубликованы.';}
-}).catch(()=>{document.getElementById('status').textContent='Данные последнего расписания пока не опубликованы.';});
-</script>
-</body></html>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Верхняя панель навигации -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Логотип и название колледжа -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-brand-500/25 shrink-0">
+                        <!-- Встроенный SVG: Академическая шапочка -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none">ОГАПОУ «ГГПК»</h1>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">
+                                Знаменатель
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">1 семестр • 2026–2027 уч. год</p>
+                    </div>
+                </div>
+
+                <!-- Правая часть: кнопка выбора группы и действия -->
+                <div class="flex items-center gap-2 ml-auto sm:ml-0">
+                    <!-- Главная кнопка выбора группы -->
+                    <button type="button" id="openGroupModalBtn"
+                        class="group flex items-center gap-2.5 bg-gradient-to-r from-brand-50 to-indigo-50/90 dark:from-slate-800 dark:to-slate-800 hover:from-brand-100 hover:to-indigo-100 dark:hover:from-slate-700 dark:hover:to-slate-700 border border-brand-200 dark:border-slate-700 rounded-xl px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm cursor-pointer">
+                        <div id="headerGroupIcon" class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                            <!-- Иконка группы вставляется JS -->
+                        </div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-1.5">
+                                <span id="headerGroupName" class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-none">ТАМ-26т</span>
+                                <span id="headerGroupCourse" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-600/15 text-brand-700 dark:bg-brand-400/20 dark:text-brand-300 leading-none">1 курс</span>
+                            </div>
+                            <p id="headerGroupSpec" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-[130px] sm:max-w-[180px]">Автомеханики</p>
+                        </div>
+                        <span class="hidden md:inline-flex items-center gap-1 ml-1 pl-2.5 border-l border-brand-200/80 dark:border-slate-700 text-xs font-semibold text-brand-600 dark:text-brand-400">
+                            <span>Выбрать группу</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </span>
+                        <svg class="w-4 h-4 md:hidden text-slate-400 group-hover:text-brand-500 ml-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </button>
+
+                    <!-- Кнопка режима замен -->
+                    <button type="button" id="editToggleBtn" title="Режим редактирования / Добавить замену"
+                        class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-1.5 text-sm font-medium cursor-pointer">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                            <path d="m15 5 4 4"/>
+                        </svg>
+                        <span class="hidden md:inline">Замены</span>
+                    </button>
+
+                    <!-- Переключатель темы -->
+                    <button type="button" id="themeToggleBtn" title="Сменить тему"
+                        class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                        <!-- Луна (для светлой темы) -->
+                        <svg class="w-4 h-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                        <!-- Солнце (для темной темы) -->
+                        <svg class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Панель навигации: вкладки, интеграция с ВК и легенда корпусов -->
+            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 flex-1 sm:flex-initial">
+                        <button type="button" id="tabToday"
+                            class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-brand-600 dark:text-white shadow-sm cursor-pointer">
+                            Сегодня (Вт, 17.11)
+                        </button>
+                        <button type="button" id="tabWeek"
+                            class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+                            Вся неделя (Пн–Сб)
+                        </button>
+                    </div>
+
+                    <!-- Кнопки сообщества ВКонтакте -->
+                    <div class="flex items-center gap-1.5 w-full sm:w-auto">
+                        <a href="https://m.vk.ru/club216202806" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 border border-sky-500/25 text-xs font-semibold">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/>
+                            </svg>
+                            <span>Открыть ВК</span>
+                        </a>
+                        <button type="button" id="openVkImportBtn"
+                            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 text-xs font-semibold cursor-pointer">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                            </svg>
+                            <span>Импорт из ВК</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Легенда корпусов -->
+                <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 px-1">
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                        <span><b class="text-slate-700 dark:text-slate-200">Ш</b> — ул. Школьная</span>
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span><b class="text-slate-700 dark:text-slate-200">М</b> — ул. Мичурина</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-5">
+
+        <!-- Виджет звонков и текущего статуса -->
+        <section id="bellStatusCard" class="rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white p-4 sm:p-5 shadow-lg border border-slate-800 relative overflow-hidden">
+            <div class="absolute right-0 top-0 -mt-6 -mr-6 w-36 h-36 rounded-full bg-brand-500/15 blur-2xl pointer-events-none"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 text-xs font-medium text-brand-300">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                        </span>
+                        <span id="liveClock">17 ноября 2026, Вторник • 10:20</span>
+                    </div>
+                    <h2 id="bellStatusTitle" class="text-base sm:text-lg font-bold tracking-tight">Идёт 2 пара (09:40 – 11:10)</h2>
+                    <p id="bellStatusSub" class="text-xs sm:text-sm text-slate-300">Расписание звонков ОГАПОУ «ГГПК»</p>
+                </div>
+
+                <!-- Кнопка расписания звонков -->
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                    <button type="button" id="openBellsBtn"
+                        class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold flex items-center gap-1.5 backdrop-blur-sm cursor-pointer">
+                        <svg class="w-4 h-4 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>Звонки</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Плашка режима редактирования -->
+        <div id="editBanner" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-amber-900 dark:text-amber-200 text-xs sm:text-sm">
+                <svg class="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+                <span><b>Режим замен включен:</b> нажмите на любую пару, чтобы изменить её, или добавьте новую.</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" id="addLessonBtn"
+                    class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1 cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14"/><path d="M5 12h14"/>
+                    </svg>
+                    <span>Добавить пару</span>
+                </button>
+                <button type="button" id="resetChangesBtn"
+                    class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-slate-700 text-xs font-medium cursor-pointer">
+                    Сбросить правки
+                </button>
+            </div>
+        </div>
+
+        <!-- Контейнер расписания -->
+        <div id="scheduleContainer" class="space-y-4">
+            <!-- Динамически заполняется JS -->
+        </div>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 py-4 mt-8 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>ОГАПОУ «Губкинский горно-политехнический колледж» • 1 семестр 2026–2027</span>
+            <span>Дежурство (17.11): Столовая — ОБ-25т • Школьная — ТЭМ-26т • Мичурина — СП-24т</span>
+        </div>
+    </footer>
+
+    <!-- Модальное окно расписания звонков -->
+    <div id="bellsModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 animate-schedule">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                    <svg class="w-4 h-4 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                    </svg>
+                    <span>Расписание звонков ГГПК</span>
+                </h3>
+                <button type="button" id="closeBellsBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="bellsList" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                <!-- Заполняется JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно выбора группы -->
+    <div id="groupModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-stretch sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 sm:rounded-2xl max-w-4xl w-full h-full sm:h-auto sm:max-h-[88vh] flex flex-col border-0 sm:border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-schedule">
+            <!-- Шапка меню выбора группы -->
+            <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+                <div>
+                    <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">Выбор учебной группы</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Все 49 групп ОГАПОУ «ГГПК» • Точкой отмечены группы с заменами на сегодня</p>
+                </div>
+                <button type="button" id="closeGroupModalBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 shrink-0 cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Поле поиска -->
+            <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2.5 bg-slate-50/50 dark:bg-slate-950/40 shrink-0">
+                <svg class="w-4 h-4 text-brand-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="text" id="groupSearchInput"
+                    placeholder="Введите код группы или специальность (ТАМ-26т, СП-26т, сварщик, повар...)"
+                    class="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none">
+                <button type="button" id="clearSearchBtn" class="hidden p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer" title="Очистить поиск">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Вкладки курсов -->
+            <div id="courseFilterTabs" class="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-950/60 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-1.5 shrink-0">
+                <!-- Заполняется JS -->
+            </div>
+
+            <!-- Тело модального окна: Недавние + Сетка всех групп -->
+            <div class="p-4 overflow-y-auto flex-1 space-y-4">
+                <!-- Блок недавних / избранных -->
+                <div id="recentGroupsSection" class="space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Избранные / Недавние</div>
+                    <div id="recentGroupsList" class="flex flex-wrap gap-2">
+                        <!-- Заполняется JS -->
+                    </div>
+                </div>
+
+                <!-- Сетка групп -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span id="groupsCountLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Все группы (49)</span>
+                    </div>
+                    <div id="groupModalGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                        <!-- Заполняется JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно импорта изменений из ВК (club216202806) -->
+    <div id="vkImportModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 animate-schedule">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white">Импорт изменений из ВК</h3>
+                        <a href="https://m.vk.ru/club216202806" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-600 dark:text-sky-400 hover:underline">
+                            m.vk.ru/club216202806 ↗
+                        </a>
+                    </div>
+                </div>
+                <button type="button" id="closeVkImportBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 p-3 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+                <p>Браузер не может надёжно читать стену ВК напрямую из HTML-файла из-за ограничений доступа (CORS). Для полной автоматической синхронизации нужен небольшой серверный прокси. Пока можно вставить текст поста — <a href="https://m.vk.ru/club216202806" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-600 dark:text-sky-400 underline">vk.ru/club216202806</a> и вставьте ниже — парсер сам найдет группы, пары, преподавателей и кабинеты.</p>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label for="vkPostTextarea" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Текст поста с изменениями из ВК:</label>
+                    <button type="button" id="fillSampleVkBtn" class="text-[11px] font-semibold text-brand-600 dark:text-brand-400 hover:underline cursor-pointer">
+                        Пример формата поста
+                    </button>
+                </div>
+                <textarea id="vkPostTextarea" rows="6"
+                    placeholder="Например:&#10;ТАМ-26т&#10;1 пара — Нет&#10;4 пара — ОП.04 Материаловедение Коваль Н.Н. 1-6М&#10;&#10;СП-26т&#10;1 пара — Нет&#10;4 пара — ОУД.03 Математика Шагаева Т.Н. 201М"
+                    class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button type="button" id="restoreDefault1711Btn"
+                    class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                    Восстановить исходные данные
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" id="cancelVkImportBtn"
+                        class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                        Отмена
+                    </button>
+                    <button type="button" id="applyVkPostBtn"
+                        class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
+                        Распознать и применить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно редактирования / добавления пары -->
+    <div id="editModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 animate-schedule">
+            <div class="flex items-center justify-between">
+                <h3 id="editModalTitle" class="font-bold text-base">Редактировать пару</h3>
+                <button type="button" id="closeEditModalBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="editLessonForm" class="space-y-3.5">
+                <input type="hidden" id="editDayKey">
+                <input type="hidden" id="editIndex">
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">День недели</label>
+                        <select id="editDaySelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+                            <option value="today">Сегодня (Вт, 17.11)</option>
+                            <option value="Понедельник">Понедельник</option>
+                            <option value="Вторник">Вторник</option>
+                            <option value="Среда">Среда</option>
+                            <option value="Четверг">Четверг</option>
+                            <option value="Пятница">Пятница</option>
+                            <option value="Суббота">Суббота</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Номер пары</label>
+                        <select id="editPairNum" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+                            <option value="1">1 пара</option>
+                            <option value="2">2 пара</option>
+                            <option value="3">3 пара</option>
+                            <option value="4">4 пара</option>
+                            <option value="5">5 пара</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Статус занятия</label>
+                    <select id="editStatus" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+                        <option value="normal">Обычная пара</option>
+                        <option value="replacement">Замена / Добавлено по замене</option>
+                        <option value="cancelled">Нет пары (Отменено)</option>
+                    </select>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Дисциплина</label>
+                        <input type="text" id="editSubject" placeholder="Например: ОП.04 Материаловедение"
+                            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Преподаватель</label>
+                            <input type="text" id="editTeacher" placeholder="Коваль Н.Н."
+                                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Кабинет (Ш / М)</label>
+                            <input type="text" id="editRoom" placeholder="1-6М или 223Ш"
+                                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Примечание / Пометка</label>
+                    <input type="text" id="editNote" placeholder="Например: добавлено по листу изменений"
+                        class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <div class="flex items-center justify-between pt-2 gap-2">
+                    <button type="button" id="deleteLessonBtn"
+                        class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer">
+                        Удалить
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" id="cancelEditBtn"
+                            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                            Отмена
+                        </button>
+                        <button type="submit"
+                            class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
+                            Сохранить
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Всплывающее уведомление (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 text-xs font-medium flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span id="toastText">Сохранено</span>
+        </div>
+    </div>
+
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const GROUPS_CATALOG = [
+                    // 1 курс (12 групп)
+                    { id: 'ТАМ-26т', course: '1 курс', spec: 'Техническое обслуживание и ремонт автотранспорта', shortSpec: 'Автомеханики', icon: 'wrench' },
+                    { id: 'СП-26т', course: '1 курс', spec: 'Сварочное производство', shortSpec: 'Сварщики', icon: 'flame' },
+                    { id: 'МЭ-26', course: '1 курс', spec: 'Машинист экскаватора', shortSpec: 'Машинисты', icon: 'truck' },
+                    { id: 'МЛ-26', course: '1 курс', spec: 'Машинист локомотива', shortSpec: 'Локомотивы', icon: 'train' },
+                    { id: 'СТ-26т', course: '1 курс', spec: 'Строительство и эксплуатация зданий и сооружений', shortSpec: 'Строители', icon: 'hardhat' },
+                    { id: 'ТЭМ-26т', course: '1 курс', spec: 'Техническая эксплуатация электрооборудования', shortSpec: 'Электромеханики', icon: 'zap' },
+                    { id: 'МТО-26т', course: '1 курс', spec: 'Монтаж и техническая эксплуатация оборудования', shortSpec: 'Монтаж оборудования', icon: 'wrench' },
+                    { id: 'ГО-26т', course: '1 курс', spec: 'Открытые горные работы', shortSpec: 'Открытые горн. раб.', icon: 'mountain' },
+                    { id: 'ГП-26т', course: '1 курс', spec: 'Подземная разработка месторождений', shortSpec: 'Подземные раб.', icon: 'mountain' },
+                    { id: 'ОБ-26т', course: '1 курс', spec: 'Обогащение полезных ископаемых', shortSpec: 'Обогащение', icon: 'gem' },
+                    { id: 'МП-26т', course: '1 курс', spec: 'Металлургия черных металлов', shortSpec: 'Металлургия', icon: 'flame' },
+                    { id: 'ПКД-26т', course: '1 курс', spec: 'Поварское и кондитерское дело', shortSpec: 'Повара-кондитеры', icon: 'utensils' },
+
+                    // 2 курс (12 групп)
+                    { id: 'МЭ-25', course: '2 курс', spec: 'Машинист экскаватора', shortSpec: 'Машинисты', icon: 'truck' },
+                    { id: 'МЛ-25', course: '2 курс', spec: 'Машинист локомотива', shortSpec: 'Локомотивы', icon: 'train' },
+                    { id: 'СТ-25т', course: '2 курс', spec: 'Строительство и эксплуатация зданий и сооружений', shortSpec: 'Строители', icon: 'hardhat' },
+                    { id: 'ТЭМ-25т', course: '2 курс', spec: 'Техническая эксплуатация электрооборудования', shortSpec: 'Электромеханики', icon: 'zap' },
+                    { id: 'МТО-25т', course: '2 курс', spec: 'Монтаж и техническая эксплуатация оборудования', shortSpec: 'Монтаж оборудования', icon: 'wrench' },
+                    { id: 'СП-25т', course: '2 курс', spec: 'Сварочное производство', shortSpec: 'Сварщики', icon: 'flame' },
+                    { id: 'ГО-25т', course: '2 курс', spec: 'Открытые горные работы', shortSpec: 'Открытые горн. раб.', icon: 'mountain' },
+                    { id: 'ГП-25т', course: '2 курс', spec: 'Подземная разработка месторождений', shortSpec: 'Подземные раб.', icon: 'mountain' },
+                    { id: 'ОБ-25т', course: '2 курс', spec: 'Обогащение полезных ископаемых', shortSpec: 'Обогащение', icon: 'gem' },
+                    { id: 'МП-25т', course: '2 курс', spec: 'Металлургия черных металлов', shortSpec: 'Металлургия', icon: 'flame' },
+                    { id: 'ТАМ-25т', course: '2 курс', spec: 'Техническое обслуживание и ремонт автотранспорта', shortSpec: 'Автомеханики', icon: 'wrench' },
+                    { id: 'ПКД-25т', course: '2 курс', spec: 'Поварское и кондитерское дело', shortSpec: 'Повара-кондитеры', icon: 'utensils' },
+
+                    // 3 курс (12 групп)
+                    { id: 'МЭ-24', course: '3 курс', spec: 'Машинист экскаватора', shortSpec: 'Машинисты', icon: 'truck' },
+                    { id: 'МЛ-24', course: '3 курс', spec: 'Машинист локомотива', shortSpec: 'Локомотивы', icon: 'train' },
+                    { id: 'ПК-24', course: '3 курс', spec: 'Повар, кондитер', shortSpec: 'Повара-кондитеры', icon: 'utensils' },
+                    { id: 'СТ-24т', course: '3 курс', spec: 'Строительство и эксплуатация зданий и сооружений', shortSpec: 'Строители', icon: 'hardhat' },
+                    { id: 'ТЭМ-24т', course: '3 курс', spec: 'Техническая эксплуатация электрооборудования', shortSpec: 'Электромеханики', icon: 'zap' },
+                    { id: 'МТО-24т', course: '3 курс', spec: 'Монтаж и техническая эксплуатация оборудования', shortSpec: 'Монтаж оборудования', icon: 'wrench' },
+                    { id: 'СП-24т', course: '3 курс', spec: 'Сварочное производство', shortSpec: 'Сварщики', icon: 'flame' },
+                    { id: 'ГО-24т', course: '3 курс', spec: 'Открытые горные работы', shortSpec: 'Открытые горн. раб.', icon: 'mountain' },
+                    { id: 'ГП-24т', course: '3 курс', spec: 'Подземная разработка месторождений', shortSpec: 'Подземные раб.', icon: 'mountain' },
+                    { id: 'ОБ-24т', course: '3 курс', spec: 'Обогащение полезных ископаемых', shortSpec: 'Обогащение', icon: 'gem' },
+                    { id: 'МП-24т', course: '3 курс', spec: 'Металлургия черных металлов', shortSpec: 'Металлургия', icon: 'flame' },
+                    { id: 'ТАМ-24т', course: '3 курс', spec: 'Техническое обслуживание и ремонт автотранспорта', shortSpec: 'Автомеханики', icon: 'wrench' },
+
+                    // 4 курс (9 групп)
+                    { id: 'ПК-23', course: '4 курс', spec: 'Повар, кондитер', shortSpec: 'Повара-кондитеры', icon: 'utensils' },
+                    { id: 'ТЭМ-23(1)т', course: '4 курс', spec: 'Техническая эксплуатация электрооборудования (1 подгр.)', shortSpec: 'Электромеханики', icon: 'zap' },
+                    { id: 'ТЭМ-23(2)т', course: '4 курс', spec: 'Техническая эксплуатация электрооборудования (2 подгр.)', shortSpec: 'Электромеханики', icon: 'zap' },
+                    { id: 'ГО-23т', course: '4 курс', spec: 'Открытые горные работы', shortSpec: 'Открытые горн. раб.', icon: 'mountain' },
+                    { id: 'ГП-23т', course: '4 курс', spec: 'Подземная разработка месторождений', shortSpec: 'Подземные раб.', icon: 'mountain' },
+                    { id: 'ОБ-23т', course: '4 курс', spec: 'Обогащение полезных ископаемых', shortSpec: 'Обогащение', icon: 'gem' },
+                    { id: 'СП-23т', course: '4 курс', spec: 'Сварочное производство', shortSpec: 'Сварщики', icon: 'flame' },
+                    { id: 'ОП-23т', course: '4 курс', spec: 'Организация перевозок и управление на транспорте', shortSpec: 'Перевозки', icon: 'train' },
+                    { id: 'ПКД-23т', course: '4 курс', spec: 'Поварское и кондитерское дело', shortSpec: 'Повара-кондитеры', icon: 'utensils' },
+
+                    // Коррекционные (4 группы)
+                    { id: 'КР-26', course: 'Коррекц.', spec: 'Кухонный рабочий (производственное обучение)', shortSpec: 'Кухонный рабочий', icon: 'utensils' },
+                    { id: 'Ш-26', course: 'Коррекц.', spec: 'Штукатур (производственное обучение)', shortSpec: 'Штукатур', icon: 'hardhat' },
+                    { id: 'КР-25', course: 'Коррекц.', spec: 'Кухонный рабочий (производственное обучение)', shortSpec: 'Кухонный рабочий', icon: 'utensils' },
+                    { id: 'Ш-25', course: 'Коррекц.', spec: 'Штукатур (производственное обучение)', shortSpec: 'Штукатур', icon: 'hardhat' }
+                ];
+      const DEFAULT_DATA = {
+                    // --- 1 КУРС ---
+                    'ТАМ-26т': {
+                        today: [
+                            { num: 1, status: 'cancelled', subject: 'Нет (отменена ОУД.05 Информатика)', teacher: 'Бузулуцкова Н.В. / Чеботарева А.В.', room: '224Ш / 225Ш', note: 'Отменено по листу изменений' },
+                            { num: 2, status: 'normal', subject: 'ОУД.06 Физика', teacher: 'Проскурина А.Ю.', room: '223Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'ОУД.12 Физическая культура', teacher: 'Лямина Д.В.', room: 'с/з Ш', note: '' },
+                            { num: 4, status: 'replacement', subject: 'ОП.04 Материаловедение', teacher: 'Коваль Н.Н.', room: '1-6М', note: 'Добавлено по листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Час патриотического воспитания «Разговоры о важном»', teacher: 'Куратор', room: '206Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.03 Математика', teacher: 'Сивкова Е.А.', room: '104Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.11 География', teacher: 'вакансия', room: '220Ш', note: '' },
+                                { num: 4, status: 'normal', subject: 'ОУД.09 История', teacher: 'Чеботарев С.Н.', room: '101Ш', note: '' }
+                            ],
+                            'Вторник': [
+                                { num: 1, status: 'normal', subject: 'ОУД.05 Информатика / Урок безопасности', teacher: 'Бузулуцкова Н.В. / Чеботарева А.В.', room: '224Ш / 225Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.06 Физика', teacher: 'Проскурина А.Ю.', room: '223Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.12 Физическая культура', teacher: 'Лямина Д.В.', room: 'с/з Ш', note: '' },
+                                { num: 4, status: 'normal', subject: 'ОУД.04 Иностранный язык', teacher: 'Денисенко М.В. / Ханина В.В.', room: '105Ш / 204Ш', note: '' }
+                            ],
+                            'Среда': [
+                                { num: 1, status: 'normal', subject: 'ОУД.13 ОБЗР', teacher: 'Зубков Г.Ф.', room: '206Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОП.04 Материаловедение', teacher: 'Коваль Н.Н.', room: '1-6М', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.06 Физика', teacher: 'Дорошева В.П.', room: '107Ш', note: '' }
+                            ],
+                            'Четверг': [
+                                { num: 1, status: 'normal', subject: 'ОУД.10 Обществознание', teacher: 'Чеботарев С.Н.', room: '101Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.07 Химия', teacher: 'Новикова А.В.', room: '217Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.01 Русский язык', teacher: 'Цыкунова И.М.', room: '216Ш', note: '' },
+                                { num: 4, status: 'normal', subject: 'ОУД.03 Математика / Кураторский час', teacher: 'Сивкова Е.А.', room: '104Ш / 220Ш', note: '' }
+                            ],
+                            'Пятница': [
+                                { num: 1, status: 'normal', subject: 'Урок безопасности / ОУД.06 Физика', teacher: 'Дорошева В.П.', room: '107Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.07 Химия', teacher: 'Новикова А.В.', room: '217Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.09 История', teacher: 'Чеботарев С.Н.', room: '101Ш', note: '' },
+                                { num: 4, status: 'normal', subject: 'ОП.04 Материаловедение', teacher: 'Коваль Н.Н.', room: '1-6М', note: '' }
+                            ],
+                            'Суббота': [
+                                { num: 1, status: 'normal', subject: 'ОУД.05 Информатика', teacher: 'Бузулуцкова Н.В. / Морозова Л.А.', room: '224Ш / 211Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.03 Математика', teacher: 'Сивкова Е.А.', room: '104Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.08 Биология / ОУД.01 Русский язык', teacher: 'Новикова А.В. / Цыкунова И.М.', room: '217Ш / 216Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'СП-26т': {
+                        today: [
+                            { num: 1, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '211Ш', note: 'Отменено по листу изменений' },
+                            { num: 2, status: 'normal', subject: 'ОУД.04 Иностранный язык', teacher: 'Горенко Н.Н. / Каплина М.В.', room: '209Ш / 102Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'ОУД.12 Физическая культура', teacher: 'Лямина Д.В.', room: 'с/з Ш', note: '' },
+                            { num: 4, status: 'replacement', subject: 'ОУД.03 Математика', teacher: 'Шагаева Т.Н.', room: '201М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '211Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.01 Русский язык', teacher: 'Репина С.А.', room: '222Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.03 Математика', teacher: 'Шагаева Т.Н.', room: '201М', note: '' },
+                                { num: 4, status: 'normal', subject: 'ОП.07 Материаловедение', teacher: 'Сёмина Р.Н.', room: '301М', note: '' }
+                            ],
+                            'Вторник': [
+                                { num: 1, status: 'normal', subject: 'Урок безопасности', teacher: 'Куратор', room: '211Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.04 Иностранный язык', teacher: 'Горенко Н.Н. / Каплина М.В.', room: '209Ш / 102Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.12 Физическая культура', teacher: 'Лямина Д.В.', room: 'с/з Ш', note: '' },
+                                { num: 4, status: 'normal', subject: 'ОУД.06 Физика', teacher: 'Дорошева В.П.', room: '107Ш', note: '' }
+                            ],
+                            'Среда': [
+                                { num: 1, status: 'normal', subject: 'Урок безопасности', teacher: 'Куратор', room: '211Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.13 ОБЗР', teacher: 'Костягин И.К.', room: '119Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.07 Химия', teacher: 'Новикова А.В.', room: '217Ш', note: '' }
+                            ],
+                            'Четверг': [
+                                { num: 1, status: 'normal', subject: 'ОУД.05 Информатика', teacher: 'Бузулуцкова Н.В. / Морозова Л.А.', room: '224Ш / 211Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.08 Биология', teacher: 'Новикова А.В.', room: '217Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОП.07 Материаловедение', teacher: 'Сёмина Р.Н.', room: '301М', note: '' }
+                            ],
+                            'Пятница': [
+                                { num: 1, status: 'normal', subject: 'ОУД.09 История', teacher: 'Довгань Н.Д.', room: '208Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.10 Обществознание', teacher: 'Довгань Н.Д.', room: '208Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.03 Математика', teacher: 'Шагаева Т.Н.', room: '201М', note: '' }
+                            ],
+                            'Суббота': [
+                                { num: 1, status: 'normal', subject: 'ОУД.09 История', teacher: 'Довгань Н.Д.', room: '208Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.03 Математика', teacher: 'Шагаева Т.Н.', room: '201М', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.06 Физика', teacher: 'Дорошева В.П.', room: '107Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'МЭ-26': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'ОУД.10 Обществознание', teacher: 'Чеботарев С.Н.', room: '101Ш', note: 'Замена на 17.11' },
+                            { num: 2, status: 'replacement', subject: 'ОУД.11 География', teacher: 'Крестиненко В.М.', room: '206Ш', note: 'Замена на 17.11' },
+                            { num: 3, status: 'normal', subject: 'ОУД.04 Иностранный язык', teacher: 'Каплина М.В. / Ханина В.В.', room: '102Ш / 204Ш', note: '' },
+                            { num: 4, status: 'normal', subject: 'ОУД.07 Химия', teacher: 'Новикова А.В.', room: '217Ш', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '217Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.12 Физическая культура', teacher: 'Лямина Д.В.', room: 'с/з Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОП.01 Инженерная графика', teacher: 'Абакумова О.А.', room: '305М / 307М', note: '' }
+                            ],
+                            'Вторник': [
+                                { num: 1, status: 'normal', subject: 'ОУД.09 История', teacher: 'Чеботарев С.Н.', room: '101Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.04 Иностранный язык', teacher: 'Каплина М.В. / Ханина В.В.', room: '102Ш / 204Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.07 Химия', teacher: 'Новикова А.В.', room: '217Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'МЛ-26': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'Урок безопасности', teacher: 'Куратор', room: '308М', note: '' },
+                            { num: 2, status: 'replacement', subject: 'ОП.01 Слесарное дело', teacher: 'Ляшенко В.И.', room: '1-5М', note: 'Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'ОУД.11 География', teacher: 'Крестиненко В.М.', room: '206Ш', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '308М / 222Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.03 Математика / ОУД.01 Русский язык', teacher: 'Шагаева Т.Н. / Репина С.А.', room: '201М / 222Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОП.01 Слесарное дело', teacher: 'Ляшенко В.И.', room: '1-5М', note: '' }
+                            ],
+                            'Вторник': [
+                                { num: 1, status: 'normal', subject: 'ОУД.03 Математика', teacher: 'Шагаева Т.Н.', room: '201М', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.13 ОБЗР', teacher: 'Костягин И.К.', room: '119Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.11 География', teacher: 'Крестиненко В.М.', room: '206Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'СТ-26т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'Урок безопасности', teacher: 'Куратор', room: '208Ш', note: '' },
+                            { num: 2, status: 'normal', subject: 'ОУД.09 История', teacher: 'Довгань Н.Д.', room: '208Ш', note: '' },
+                            { num: 3, status: 'replacement', subject: 'ОУД.11 География', teacher: 'Кантор С.А.', room: '220Ш', note: 'Замена на 17.11' },
+                            { num: 4, status: 'normal', subject: 'ОУД.03 Математика', teacher: 'Сокольникова Н.В.', room: '207Ш', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '217Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.03 Математика', teacher: 'Сокольникова Н.В.', room: '207Ш', note: '' },
+                                { num: 3, status: 'normal', subject: 'ОУД.10 Обществознание', teacher: 'Довгань Н.Д.', room: '208Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ТЭМ-26т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'Урок безопасности', teacher: 'Куратор', room: '104Ш', note: '' },
+                            { num: 2, status: 'normal', subject: 'ОУД.03 Математика', teacher: 'Сивкова Е.А.', room: '104Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'ОУД.10 Обществознание', teacher: 'Козленко С.В.', room: '212Ш', note: '' },
+                            { num: 4, status: 'normal', subject: 'ОУД.01 Русский язык', teacher: 'Репина С.А.', room: '222Ш', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'ОП.05 Материаловедение', teacher: 'Коваль Н.Н.', room: '1-6М', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.01 Русский язык / ОУД.03 Математика', teacher: 'Репина С.А. / Сивкова Е.А.', room: '104Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'МТО-26т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'Урок безопасности', teacher: 'Куратор', room: '101Ш', note: '' },
+                            { num: 2, status: 'normal', subject: 'ОУД.07 Химия', teacher: 'Новикова А.В.', room: '217Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'ОП.02 Материаловедение', teacher: 'Коваль Н.Н.', room: '1-6М', note: '' },
+                            { num: 4, status: 'normal', subject: 'ОУД.04 Иностранный язык', teacher: 'Каплина М.В. / Ханина В.В.', room: '102Ш / 204Ш', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '101Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.10 Обществознание', teacher: 'Чеботарев С.Н.', room: '101Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ГО-26т': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'ОУД.12 Физическая культура', teacher: 'Лямина Д.В.', room: 'с/з Ш', note: 'Замена на 17.11' },
+                            { num: 2, status: 'normal', subject: 'ОУД.10 Обществознание', teacher: 'Козленко С.В.', room: '212Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'ОУД.03 Математика', teacher: 'Сокольникова Н.В.', room: '207Ш', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '105Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОП.07 Основы горного дела', teacher: 'Евдакова Ю.А.', room: '118Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ГП-26т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'Урок безопасности', teacher: 'Куратор', room: '220Ш', note: '' },
+                            { num: 2, status: 'normal', subject: 'ОП.07 Слесарное дело', teacher: 'Коваль Н.Н.', room: '1-6М', note: '' },
+                            { num: 3, status: 'replacement', subject: 'ОУД.10 Обществознание', teacher: 'Довгань Н.Д.', room: '208Ш', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '107Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.07 Химия', teacher: 'Новикова А.В.', room: '217Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ОБ-26т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'Урок безопасности', teacher: 'Куратор', room: '103Ш', note: '' },
+                            { num: 2, status: 'normal', subject: 'МДК.01.01 Основы обогащения полезных ископаемых', teacher: 'Рудикова Л.Г.', room: '103Ш', note: '' },
+                            { num: 3, status: 'replacement', subject: 'ОУД.03 Математика', teacher: 'Сивкова Е.А.', room: '104Ш', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '103Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.05 Информатика', teacher: 'Бузулуцкова Н.В.', room: '224Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'МП-26т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'Урок безопасности', teacher: 'Куратор', room: '206Ш', note: '' },
+                            { num: 2, status: 'normal', subject: 'ОУД.06 Физика', teacher: 'Проскурина А.Ю.', room: '223Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'ОУД.05 Информатика', teacher: 'Бузулуцкова Н.В. / Чеботарева А.В.', room: '224Ш / 225Ш', note: '' },
+                            { num: 4, status: 'normal', subject: 'ОП.01 Материаловедение', teacher: 'Коваль Н.Н.', room: '1-6М', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '220Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.10 Обществознание', teacher: 'Козленко С.В.', room: '212Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ПКД-26т': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'ОУД.09 История', teacher: 'Козленко С.В.', room: '212Ш', note: 'Замена на 17.11' },
+                            { num: 2, status: 'normal', subject: 'ОУД.07 Химия', teacher: 'Протопопова Е.А.', room: '218Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'ОУД.05 Информатика', teacher: 'Бузулуцкова Н.В. / Чеботарева А.В.', room: '224Ш / 225Ш', note: '' },
+                            { num: 4, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '—', note: 'Отменено по листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '107Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОУД.06 Физика', teacher: 'Дорошева В.П.', room: '107Ш', note: '' }
+                            ]
+                        }
+                    },
+
+                    // --- 2 КУРС ---
+                    'МЭ-25': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'УП.01 Учебная практика', teacher: 'Веретельник И.А. / Евдакова Ю.А.', room: '1-2М / 118Ш', note: '' },
+                            { num: 2, status: 'normal', subject: 'УП.01 Учебная практика', teacher: 'Веретельник И.А. / Евдакова Ю.А.', room: '1-2М / 118Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'УП.01 Учебная практика', teacher: 'Веретельник И.А. / Евдакова Ю.А.', room: '1-2М / 118Ш', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'МДК.01.01 Выполнение вскрышных и добычных работ', teacher: 'Евдакова Ю.А.', room: '118Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОП.05 Электротехника и электроника', teacher: 'Марченко И.В.', room: '311М', note: '' }
+                            ]
+                        }
+                    },
+                    'МЛ-25': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'ОП.10 Геология', teacher: 'Кантор С.А.', room: '220Ш', note: '' },
+                            { num: 2, status: 'replacement', subject: 'ОП.06 Охрана труда и основы бережливого производства', teacher: 'Черникова Т.Н.', room: '206М', note: 'Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'ОП.08 Подвижной состав железных дорог', teacher: 'Черникова Т.Н.', room: '206М', note: 'Замена на 17.11' },
+                            { num: 4, status: 'replacement', subject: 'ОП.04 Основы технического черчения', teacher: 'Абакумова О.А.', room: '305М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '210М', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОП.02 Электротехника', teacher: 'Проскурина Е.А.', room: '306М', note: '' }
+                            ]
+                        }
+                    },
+                    'СТ-25т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'УП.02 Учебная практика', teacher: 'Сивков Ю.И.', room: '2-10М', note: '' },
+                            { num: 2, status: 'normal', subject: 'УП.02 Учебная практика', teacher: 'Сивков Ю.И.', room: '2-10М', note: '' },
+                            { num: 3, status: 'normal', subject: 'УП.02 Учебная практика', teacher: 'Сивков Ю.И.', room: '2-10М', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'СГ.04 Физическая культура', teacher: 'Селезнева О.А.', room: 'с/з Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОД.03 Математика', teacher: 'Шагаева Т.Н.', room: '201М', note: '' }
+                            ]
+                        }
+                    },
+                    'ТЭМ-25т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'МДКн.03.01 Основы энергоснабжения объектов отрасли', teacher: 'Кантор В.В.', room: '2-1М', note: '' },
+                            { num: 2, status: 'replacement', subject: 'Итоговое занятие', teacher: 'Преподаватель', room: '103Ш', note: 'Итоговый контроль на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'Итоговое занятие', teacher: 'Преподаватель', room: '103Ш', note: 'Итоговый контроль на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '102Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОП.15 Правовые основы в профессиональной деятельности', teacher: 'Трубавина Л.В.', room: '208Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'МТО-25т': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'ОП.16 Правовые основы в профессиональной деятельности', teacher: 'Трубавина Л.В.', room: '207Ш', note: 'Замена на 17.11' },
+                            { num: 2, status: 'replacement', subject: 'ОП.16 Правовые основы в профессиональной деятельности', teacher: 'Трубавина Л.В.', room: '207Ш', note: 'Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'МДК.01.04 Монтаж механического оборудования', teacher: 'Коваль Н.Н.', room: '1-6М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'ОП.12 Слесарное и сварочное дело', teacher: 'Коваль Н.Н.', room: '1-6М', note: '' },
+                                { num: 2, status: 'normal', subject: 'СГ.04 Физическая культура', teacher: 'Костягин И.К.', room: 'с/з Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'СП-25т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'ОП.08 Электротехника и электроника', teacher: 'Проскурина Е.А.', room: '306М', note: '' },
+                            { num: 2, status: 'normal', subject: 'ОД.03 Математика', teacher: 'Шагаева Т.Н.', room: '201М', note: '' },
+                            { num: 3, status: 'normal', subject: 'СГ.04 Физическая культура', teacher: 'Селезнева О.А.', room: 'с/з Ш', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '303М', note: '' },
+                                { num: 2, status: 'normal', subject: 'МДК.01.01 Технология сварочных работ', teacher: 'Жукова Н.В.', room: '303М', note: '' }
+                            ]
+                        }
+                    },
+                    'ГО-25т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'ОП.03 Техническая механика', teacher: 'Лысых И.А.', room: '107М', note: '' },
+                            { num: 2, status: 'replacement', subject: 'ОП.01 Инженерная графика / Иностранный язык', teacher: 'Абакумова О.А. / Горенко Н.Н.', room: '305М / 209Ш', note: 'Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'СГ.02 Иностранный язык в профессиональной деятельности', teacher: 'Денисенко М.В.', room: '105Ш', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '223Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОД.03 Математика', teacher: 'Шагаева Т.Н.', room: '201М', note: '' }
+                            ]
+                        }
+                    },
+                    'ГП-25т': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'МДК.01.01 Основы горного дела', teacher: 'Бондарева М.Е.', room: '302М', note: 'Замена на 17.11' },
+                            { num: 2, status: 'normal', subject: 'ОД.03 Математика', teacher: 'Сокольникова Н.В.', room: '207Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'ОП.02 Электротехника и электроника', teacher: 'Проскурина Е.А.', room: '306М', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'ОП.03 Техническая механика', teacher: 'Лысых И.А.', room: '107М', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОД.03 Математика', teacher: 'Сокольникова Н.В.', room: '207Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ОБ-25т': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'СГ.02 Иностранный язык в профессиональной деятельности', teacher: 'Горенко Н.Н. / Каплина М.В.', room: '209Ш / 102Ш', note: 'Замена на 17.11' },
+                            { num: 2, status: 'replacement', subject: 'СГ.02 Иностранный язык в профессиональной деятельности', teacher: 'Горенко Н.Н. / Каплина М.В.', room: '209Ш / 102Ш', note: 'Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'ОП.01 Инженерная графика', teacher: 'Абакумова О.А.', room: '305М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '107М', note: '' },
+                                { num: 2, status: 'normal', subject: 'СГ.04 Физическая культура', teacher: 'Селезнева О.А.', room: 'с/з Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'МП-25т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'ОП.01 Основы металлургического производства', teacher: 'Климакова Е.Л.', room: '216Ш', note: '' },
+                            { num: 2, status: 'normal', subject: 'СГ.04 Физическая культура', teacher: 'Селезнева О.А.', room: 'с/з Ш', note: '' },
+                            { num: 3, status: 'replacement', subject: 'СГ.06 Православная культура', teacher: 'Матяж Л.В.', room: '1-10М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '216Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'СГ.06 Православная культура', teacher: 'Матяж Л.В.', room: '216Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ТАМ-25т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'ОД.03 Математика', teacher: 'Сивкова Е.А.', room: '104Ш', note: '' },
+                            { num: 2, status: 'normal', subject: 'СГ.04 Физическая культура', teacher: 'Костягин И.К.', room: 'с/з Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'Урок безопасности', teacher: 'Куратор', room: '102М', note: '' },
+                            { num: 4, status: 'normal', subject: 'МДК.01.01 Устройство автомобилей', teacher: 'Ошмарин Е.В.', room: '102М', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '212Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'ОГСЭ.03 Иностранный язык', teacher: 'Денисенко М.В. / Ханина В.В.', room: '105Ш / 204Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ПКД-25т': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'МДК.07.01 Выполнение работ по профессии 16675 Повар', teacher: 'Письминчук Е.Н.', room: '2-3М', note: 'Замена на 17.11' },
+                            { num: 2, status: 'replacement', subject: 'МДК.07.01 Выполнение работ по профессии 16675 Повар', teacher: 'Письминчук Е.Н.', room: '2-3М', note: 'Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'МДК.01.02 Приготовление кулинарных полуфабрикатов', teacher: 'Королева Е.А.', room: '213М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'МДК.07.01 Выполнение работ по профессии Повар', teacher: 'Письминчук Е.Н.', room: '2-3М', note: '' }
+                            ]
+                        }
+                    },
+
+                    // --- 3 КУРС ---
+                    'МЭ-24': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'Дифференцированный зачет', teacher: 'Комиссия', room: '1-5М', note: 'Итоговый контроль на 17.11' },
+                            { num: 2, status: 'replacement', subject: 'МДК.04.01 Управление буровой установкой', teacher: 'Сивков Ю.И.', room: '2-10М', note: 'Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'МДК.04.02 Выполнение горно-капитальных работ', teacher: 'Сивков Ю.И.', room: '2-10М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '115Ш', note: '' },
+                                { num: 2, status: 'normal', subject: 'МДК.02.03 ТО и ремонт самоходной техники', teacher: 'Таратынов А.А.', room: '206Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'МЛ-24': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'ПП.02.01 Производственная практика (на предприятии)', teacher: 'Маник С.И.', room: 'Предпр.', note: 'Производственное обучение' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'ПП.02.01 Производственная практика', teacher: 'Маник С.И.', room: 'Предпр.', note: '' }
+                            ]
+                        }
+                    },                    'ПК-24': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'УП.03 Учебная практика', teacher: 'Кучина Л.В.', room: '2-4М', note: '' },
+                            { num: 2, status: 'replacement', subject: 'ОП.07 Иностранный язык в профессиональной деятельности', teacher: 'Денисенко М.В. / Ханина В.В.', room: '105Ш / 204Ш', note: 'Замена на 17.11' },
+                            { num: 3, status: 'normal', subject: 'ОП.14 Информационные технологии', teacher: 'Бузулуцкова Н.В. / Морозова Л.А.', room: '224Ш / 211Ш', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '211М', note: '' },
+                                { num: 2, status: 'normal', subject: 'УП.03 Учебная практика', teacher: 'Кучина Л.В.', room: '2-4М', note: '' }
+                            ]
+                        }
+                    },
+                    'СТ-24т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'УП.02.01 Учебная практика', teacher: 'Макарова Л.А.', room: '203М', note: '' },
+                            { num: 2, status: 'replacement', subject: 'ЕН.01 Математика', teacher: 'Сивкова Е.А.', room: '104Ш', note: 'Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'МДК.01.01 Проектирование зданий и сооружений', teacher: 'Крайнева И.А.', room: '307М', note: 'Замена на 17.11' },
+                            { num: 4, status: 'replacement', subject: 'МДК.01.01 Проектирование зданий и сооружений', teacher: 'Крайнева И.А.', room: '307М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'УП.02.01 Учебная практика', teacher: 'Макарова Л.А.', room: '203М', note: '' }
+                            ]
+                        }
+                    },
+                    'ТЭМ-24т': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'СГ.04 Физическая культура', teacher: 'Селезнева О.А.', room: 'с/з Ш', note: 'Замена на 17.11' },
+                            { num: 2, status: 'replacement', subject: 'ОП.06 Электрические машины и электропривод', teacher: 'Канова Л.В.', room: '119Ш', note: 'Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'ОП.06 Электрические машины и электропривод', teacher: 'Канова Л.В.', room: '119Ш', note: 'Замена на 17.11' },
+                            { num: 4, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '—', note: 'Отменено по листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '311М', note: '' },
+                                { num: 2, status: 'normal', subject: 'МДК.02.03 Расчет и выбор электрооборудования', teacher: 'Марченко И.В.', room: '311М', note: '' }
+                            ]
+                        }
+                    },
+                    'МТО-24т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'МДК.05.01 Слесарь по обслуживанию и ремонту оборудования', teacher: 'Ляшенко В.И.', room: '1-5М', note: '' },
+                            { num: 2, status: 'normal', subject: 'МДК.02.02 Эксплуатация промышленного оборудования', teacher: 'Маник Т.Н.', room: '210М', note: '' },
+                            { num: 3, status: 'replacement', subject: 'МДК.05.01 Выполнение работ по профессии Слесарь', teacher: 'Ляшенко В.И.', room: '1-5М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'МДК.01.03 Монтаж электрического оборудования', teacher: 'вакансия', room: '102М', note: '' }
+                            ]
+                        }
+                    },
+                    'СП-24т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'МДК.02.01 Основы расчета и проектирования сварных конструкций', teacher: 'Сёмина Р.Н.', room: '301М', note: '' },
+                            { num: 2, status: 'normal', subject: 'МДК.03.01 Формы и методы контроля качества металлов', teacher: 'Сёмина Р.Н.', room: '301М', note: '' },
+                            { num: 3, status: 'normal', subject: 'МДК.01.02 Основное оборудование для сварных конструкций', teacher: 'Жукова Н.В.', room: '303М', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'СГ.02 Иностранный язык в профессиональной деятельности', teacher: 'Горенко Н.Н. / Денисенко М.В.', room: '209Ш / 105Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ГО-24т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'МДК.01.02 Технология ведения взрывных работ', teacher: 'Белоусова И.Н.', room: '2-1М', note: '' },
+                            { num: 2, status: 'replacement', subject: 'МДК.02.01 Система управления охраной труда в горной организации', teacher: 'Новикова Л.А.', room: '313М', note: 'Замена на 17.11' },
+                            { num: 3, status: 'normal', subject: 'МДК.03.01 Организация и управление персоналом горного участка', teacher: 'Евдакова Ю.А.', room: '118Ш', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '1-2М', note: '' },
+                                { num: 2, status: 'normal', subject: 'МДК.01.01 Технология и комплексная механизация ОГР', teacher: 'Веретельник И.А.', room: '1-2М', note: '' }
+                            ]
+                        }
+                    },
+                    'ГП-24т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'МДК.04.01 Освоение видов работ по профессии Крепильщик', teacher: 'Серпуховитин В.В.', room: '115Ш', note: '' },
+                            { num: 2, status: 'normal', subject: 'ОП.09 Горная механика', teacher: 'Серпуховитин В.В.', room: '115Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'МДК.01.02 Технология добычи полезных ископаемых', teacher: 'Серпуховитин В.В.', room: '115Ш', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '302М', note: '' },
+                                { num: 2, status: 'normal', subject: 'МДК.03.01 Организация и управление персоналом', teacher: 'Бондарева М.Е.', room: '302М', note: '' }
+                            ]
+                        }
+                    },
+                    'ОБ-24т': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'МДК.03.01 Организация и управление персоналом на ОФ', teacher: 'Яковлева О.В.', room: 'КМА', note: 'Выездное занятие / Замена на 17.11' },
+                            { num: 2, status: 'replacement', subject: 'МДК.03.01 Организация и управление персоналом на ОФ', teacher: 'Яковлева О.В.', room: 'КМА', note: 'Выездное занятие / Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'МДК.03.01 Организация и управление персоналом на ОФ', teacher: 'Яковлева О.В.', room: 'КМА', note: 'Выездное занятие / Замена на 17.11' },
+                            { num: 4, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '—', note: 'Отменено по листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'МДК.02.01 Система управления охраной труда на ОФ', teacher: 'Новикова Л.А.', room: '313М', note: '' }
+                            ]
+                        }
+                    },
+                    'МП-24т': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'МДК.01.04 Охрана труда', teacher: 'Новикова Л.А.', room: '313М', note: 'Замена на 17.11' },
+                            { num: 2, status: 'replacement', subject: 'СГ.03 Безопасность жизнедеятельности', teacher: 'Бобровская О.М.', room: '213М', note: 'Замена на 17.11' },
+                            { num: 3, status: 'replacement', subject: 'МДК.02.01 Управление процессами производства чугуна', teacher: 'Климакова Е.Л.', room: '216Ш', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '109М', note: '' }
+                            ]
+                        }
+                    },
+                    'ТАМ-24т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'МДК.01.01 Устройство автомобилей', teacher: 'Ошмарин Е.В.', room: '102М', note: '' },
+                            { num: 2, status: 'normal', subject: 'УП.04 Учебная практика', teacher: 'Ошмарин Е.В.', room: '102М', note: '' },
+                            { num: 3, status: 'normal', subject: 'МДК.01.07 Ремонт кузовов автомобилей', teacher: 'Ошмарин Е.В.', room: '102М', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'МДК.01.01 Устройство автомобилей', teacher: 'Ошмарин Е.В.', room: '102М', note: '' },
+                                { num: 2, status: 'normal', subject: 'МДК.01.05 ТО и ремонт электрооборудования', teacher: 'Таратынов А.А.', room: '206Ш', note: '' }
+                            ]
+                        }
+                    },
+
+                    // --- 4 КУРС ---
+                    'ПК-23': {
+                        today: [
+                            { num: 1, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '—', note: 'Отменено по листу изменений' },
+                            { num: 2, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '—', note: 'Отменено по листу изменений' },
+                            { num: 3, status: 'normal', subject: 'УП.06.01 Учебная практика', teacher: 'Псарева Е.Б.', room: '2-4М', note: '' },
+                            { num: 4, status: 'replacement', subject: 'УП.06.01 Учебная практика', teacher: 'Псарева Е.Б.', room: '2-4М', note: 'По листу изменений' },
+                            { num: 5, status: 'replacement', subject: 'УП.06.01 Учебная практика', teacher: 'Псарева Е.Б.', room: '2-4М', note: 'По листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '213М', note: '' },
+                                { num: 2, status: 'normal', subject: 'МДК.05.01 Приготовление хлебобулочных изделий', teacher: 'Королева Е.А.', room: '213М', note: '' }
+                            ]
+                        }
+                    },
+                    'ТЭМ-23(1)т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'ОП.14 Основы предпринимательства', teacher: 'Яковлева О.В.', room: '308М', note: '' },
+                            { num: 2, status: 'replacement', subject: 'ОП.11 Информационные технологии в проф. деятельности', teacher: 'Морозова Л.А. / Чеботарева А.В.', room: '211Ш / 225Ш', note: 'Замена на 17.11' },
+                            { num: 3, status: 'normal', subject: 'МДК.03.01 Планирование и организация работы', teacher: 'Яковлева О.В.', room: '308М', note: '' },
+                            { num: 4, status: 'replacement', subject: 'ОП.11 Информационные технологии в проф. деятельности', teacher: 'Морозова Л.А. / Чеботарева А.В.', room: '211Ш / 225Ш', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'МДК.01.02 Электроснабжение', teacher: 'Проскурина Е.А.', room: '306М', note: '' }
+                            ]
+                        }
+                    },
+                    'ТЭМ-23(2)т': {
+                        today: [
+                            { num: 1, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '—', note: 'Отменено по листу изменений' },
+                            { num: 2, status: 'normal', subject: 'МДК.01.05 Техническое регулирование и контроль качества', teacher: 'Марченко И.В.', room: '311М', note: '' },
+                            { num: 3, status: 'normal', subject: 'МДК.01.02 Электроснабжение', teacher: 'Марченко М.В.', room: '311М', note: '' },
+                            { num: 4, status: 'replacement', subject: 'МДК.01.02 Электроснабжение', teacher: 'Марченко И.В.', room: '311М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'МДК.03.01 Планирование и организация работы', teacher: 'Яковлева О.В.', room: '308М', note: '' }
+                            ]
+                        }
+                    },
+                    'ГО-23т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'УП.01 Организация и контроль процессов при ОГР', teacher: 'Веретельник И.А.', room: '1-2М', note: '' },
+                            { num: 2, status: 'normal', subject: 'УП.01 Организация и контроль процессов при ОГР', teacher: 'Веретельник И.А.', room: '1-2М', note: '' },
+                            { num: 3, status: 'replacement', subject: 'ОП.05 Цифровые технологии в профессиональной деятельности', teacher: 'Серпуховитин Н.Г.', room: '109М', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '208Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ГП-23т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'ОП.05 Цифровые технологии в проф. деятельности', teacher: 'Серпуховитин Н.Г.', room: '109М', note: '' },
+                            { num: 2, status: 'normal', subject: 'МДК.01.04 Электроснабжение горных работ', teacher: 'Проскурина Е.А.', room: '306М', note: '' },
+                            { num: 3, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '2-11М', note: 'Отменено по листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '218Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'ОБ-23т': {
+                        today: [
+                            { num: 1, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '—', note: 'Отменено по листу изменений' },
+                            { num: 2, status: 'normal', subject: 'МДК.01.03 Механизация обогатительной фабрики', teacher: 'Сдержикова Л.В.', room: '119Ш', note: '' },
+                            { num: 3, status: 'normal', subject: 'МДК.01.04 Электроснабжение и автоматизация', teacher: 'Проскурина Е.А.', room: '306М', note: '' },
+                            { num: 4, status: 'replacement', subject: 'СГ.04 Физическая культура', teacher: 'Селезнева О.А.', room: 'с/з Ш', note: 'Замена на 17.11' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '119Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'СП-23т': {
+                        today: [
+                            { num: 1, status: 'normal', subject: 'ОП.03 Основы экономики организации', teacher: 'Сорокина А.Г.', room: '212М', note: '' },
+                            { num: 2, status: 'normal', subject: 'МДК.02.02 Основы проектирования технологических процессов', teacher: 'Жукова Н.В.', room: '303М', note: '' },
+                            { num: 3, status: 'normal', subject: 'МДК.02.01 Основы расчета сварных конструкций', teacher: 'Сёмина Р.Н.', room: '301М', note: '' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'МДК.02.01 Основы расчета сварных конструкций', teacher: 'Сёмина Р.Н.', room: '301М', note: '' }
+                            ]
+                        }
+                    },
+                    'ОП-23т': {
+                        today: [
+                            { num: 1, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '—', note: 'Отменено по листу изменений' },
+                            { num: 2, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '—', note: 'Отменено по листу изменений' },
+                            { num: 3, status: 'normal', subject: 'МДК.03.02 Обеспечение грузовых перевозок', teacher: 'Маник Т.Н.', room: '210М', note: '' },
+                            { num: 4, status: 'replacement', subject: 'МДК.02.01 Организация движения (по видам транспорта)', teacher: 'Маник Т.Н.', room: '210М', note: 'По листу изменений' },
+                            { num: 5, status: 'replacement', subject: 'МДК.02.01 Организация движения (по видам транспорта)', teacher: 'Маник Т.Н.', room: '210М', note: 'По листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'МДК.02.01 Организация движения', teacher: 'Маник Т.Н.', room: '210М', note: '' }
+                            ]
+                        }
+                    },
+                    'ПКД-23т': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'ОП.07 Информационные технологии в проф. деятельности', teacher: 'Морозова Л.А. / Чеботарева А.В.', room: '211Ш / 225Ш', note: 'Замена на 17.11' },
+                            { num: 2, status: 'normal', subject: 'ОП.05 Основы экономики, менеджмента и маркетинга', teacher: 'Сорокина А.Г.', room: '212М', note: '' },
+                            { num: 3, status: 'normal', subject: 'МДК.06.01 Оперативное управление деятельностью персонала', teacher: 'Сорокина А.Г.', room: '212Ш', note: '' },
+                            { num: 4, status: 'cancelled', subject: 'Нет (отменена)', teacher: '—', room: '—', note: 'Отменено по листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '213М', note: '' }
+                            ]
+                        }
+                    },
+
+                    // --- КОРРЕКЦИОННЫЕ ГРУППЫ ---
+                    'КР-26': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'УП.02 Учебная практика (производственное обучение)', teacher: 'Смолич-Суркова О.С.', room: '2-4М', note: 'По листу изменений' },
+                            { num: 2, status: 'replacement', subject: 'УП.02 Учебная практика (производственное обучение)', teacher: 'Смолич-Суркова О.С.', room: '2-4М', note: 'По листу изменений' },
+                            { num: 3, status: 'replacement', subject: 'УП.02 Учебная практика (производственное обучение)', teacher: 'Смолич-Суркова О.С.', room: '203Ш', note: 'По листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '2-8М', note: '' }
+                            ]
+                        }
+                    },
+                    'Ш-26': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'МДК.01.01 Технология штукатурных работ', teacher: 'Тишина Е.Ю.', room: '203Ш', note: 'По листу изменений' },
+                            { num: 2, status: 'replacement', subject: 'Физическая культура', teacher: 'Селезнева О.А.', room: 'с/з Ш', note: 'По листу изменений' },
+                            { num: 3, status: 'replacement', subject: 'Математика', teacher: 'Шагаева Т.Н.', room: '201М', note: 'По листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '1-8М', note: '' }
+                            ]
+                        }
+                    },
+                    'КР-25': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'УП.01 Учебная практика (производственное обучение)', teacher: 'Батракова Е.А.', room: '203Ш', note: 'Производственное обучение' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '203Ш', note: '' }
+                            ]
+                        }
+                    },
+                    'Ш-25': {
+                        today: [
+                            { num: 1, status: 'replacement', subject: 'Основы материаловедения', teacher: 'Абакумова О.А.', room: '305М', note: 'По листу изменений' },
+                            { num: 2, status: 'replacement', subject: 'МДК.01.01 Технология штукатурных работ', teacher: 'Тишина Е.Ю.', room: '203Ш', note: 'По листу изменений' },
+                            { num: 3, status: 'replacement', subject: 'Основы экологии', teacher: 'Мелихова О.Н.', room: '103Ш', note: 'По листу изменений' }
+                        ],
+                        week: {
+                            'Понедельник': [
+                                { num: 1, status: 'normal', subject: 'Разговоры о важном', teacher: 'Куратор', room: '1-7М', note: '' }
+                            ]
+                        }
+                    }
+                };
+      const DAYS = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+      const BELLS = [
+        {num:1,start:'08:00',end:'09:30'},
+        {num:2,start:'09:40',end:'11:10'},
+        {num:3,start:'11:30',end:'13:00'},
+        {num:4,start:'13:20',end:'14:50'},
+        {num:5,start:'15:00',end:'16:30'}
+      ];
+      const $ = id => document.getElementById(id);
+      const clone = value => JSON.parse(JSON.stringify(value));
+      const STORAGE_KEY = 'ggpk_schedule_v5';
+      const GROUP_KEY = 'ggpk_selected_group_v5';
+      const RECENT_KEY = 'ggpk_recent_groups_v5';
+      let scheduleData = loadData();
+      let currentGroup = localStorageSafe(GROUP_KEY) || 'ТАМ-26т';
+      let recentGroups = loadRecent();
+      let courseFilter = 'Все';
+      let currentView = 'today';
+      let editMode = false;
+
+      function localStorageSafe(key) { try { return localStorage.getItem(key); } catch(e) { return null; } }
+      function save(key, value) { try { localStorage.setItem(key, value); } catch(e) {} }
+      function loadData() {
+        try {
+          const raw = localStorageSafe(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+          }
+        } catch(e) {}
+        return clone(DEFAULT_DATA);
+      }
+      function saveData() { save(STORAGE_KEY, JSON.stringify(scheduleData)); }
+      function loadRecent() {
+        try {
+          const value = JSON.parse(localStorageSafe(RECENT_KEY) || 'null');
+          if (Array.isArray(value)) return value;
+        } catch(e) {}
+        return ['ТАМ-26т','СП-26т','МЭ-26','МЛ-26','СТ-26т','ТЭМ-26т'];
+      }
+      function rememberGroup(id) {
+        recentGroups = [id, ...recentGroups.filter(x => x !== id)].slice(0,8);
+        save(RECENT_KEY, JSON.stringify(recentGroups));
+      }
+      function meta(id) {
+        return GROUPS_CATALOG.find(g => g.id === id) || {
+          id, course:'Группа', spec:'Учебная группа ОГАПОУ «ГГПК»',
+          shortSpec:'Учебная группа', icon:'users'
+        };
+      }
+      function ensureGroup(id) {
+        if (!scheduleData[id]) scheduleData[id] = {today:[],week:{}};
+        if (!scheduleData[id].today) scheduleData[id].today = [];
+        if (!scheduleData[id].week) scheduleData[id].week = {};
+      }
+      function toast(message) {
+        $('toastText').textContent = message;
+        $('toast').classList.remove('translate-y-20','opacity-0');
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => $('toast').classList.add('translate-y-20','opacity-0'), 2300);
+      }
+      function iconSvg(name) {
+        const paths = {
+          wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>',
+          flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+          truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11h4m9 1H9m10 0h2v-4l-4-5h-3"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+          train:'<rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8m-4 4h.01M16 15h.01M8 22l2-3m6 0 2 3"/>',
+          hardhat:'<path d="M2 18h20v-2H2zM4 15v-3a8 8 0 0 1 16 0v3M12 4v6"/>',
+          zap:'<path d="m13 2-3 9h7l-6 11 2-9H6z"/>',
+          mountain:'<path d="m2 21 7-15 4 8 3-5 6 12z"/>',
+          gem:'<path d="M6 3h12l4 6-10 13L2 9zM2 9h20M11 3 8 9l4 13 4-13-3-6"/>',
+          utensils:'<path d="M3 2v7a4 4 0 0 0 8 0V2M7 2v20M21 15V2a5 5 0 0 0-5 5v8h5zm0 0v7"/>',
+          users:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m1-14a4 4 0 0 1 0 8m2 2a6 6 0 0 1 3 5v1"/>'
+        };
+        return `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths[name] || paths.users}</svg>`;
+      }
+      function selectGroup(id) {
+        currentGroup = id;
+        save(GROUP_KEY,id);
+        rememberGroup(id);
+        ensureGroup(id);
+        $('headerGroupName').textContent = id;
+        $('headerGroupCourse').textContent = meta(id).course;
+        $('headerGroupSpec').textContent = meta(id).shortSpec;
+        $('headerGroupIcon').innerHTML = iconSvg(meta(id).icon);
+        closeGroupModal();
+        renderSchedule();
+        toast('Выбрана группа ' + id);
+      }
+      function openGroupModal() {
+        $('groupModal').classList.remove('hidden');
+        $('groupSearchInput').value = '';
+        $('clearSearchBtn').classList.add('hidden');
+        courseFilter = 'Все';
+        renderCourseTabs();
+        renderRecent();
+        renderGroups();
+        setTimeout(() => $('groupSearchInput').focus(),50);
+      }
+      function closeGroupModal() { $('groupModal').classList.add('hidden'); }
+      function renderCourseTabs() {
+        const courses = ['Все','1 курс','2 курс','3 курс','4 курс','Коррекц.'];
+        $('courseFilterTabs').innerHTML = courses.map(c => `
+          <button type="button" data-course="${c}" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${courseFilter===c?'bg-brand-600 text-white':'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'}">${c}</button>
+        `).join('');
+      }
+      function renderRecent() {
+        const valid = recentGroups.filter(id => GROUPS_CATALOG.some(g => g.id===id));
+        $('recentGroupsSection').classList.toggle('hidden', valid.length===0);
+        $('recentGroupsList').innerHTML = valid.map(id => `
+          <button type="button" data-group="${id}" class="px-3 py-2 rounded-xl border ${id===currentGroup?'border-brand-500 bg-brand-50 dark:bg-brand-900/30':'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800'} text-xs font-bold">${id}</button>
+        `).join('');
+      }
+      function renderGroups() {
+        const q = $('groupSearchInput').value.trim().toLocaleLowerCase('ru');
+        const filtered = GROUPS_CATALOG.filter(g =>
+          (courseFilter==='Все' || g.course===courseFilter) &&
+          (!q || `${g.id} ${g.spec} ${g.shortSpec}`.toLocaleLowerCase('ru').includes(q))
+        );
+        $('groupsCountLabel').textContent = `Группы (${filtered.length} из ${GROUPS_CATALOG.length})`;
+        $('groupModalGrid').innerHTML = filtered.map(g => {
+          const changed = hasChanges(g.id);
+          return `<button type="button" data-group="${g.id}" class="text-left p-3 rounded-xl border ${g.id===currentGroup?'border-brand-500 bg-brand-50 dark:bg-brand-900/30':'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-brand-400'}">
+            <div class="flex items-center justify-between gap-2"><span class="font-extrabold text-sm">${g.id}</span>${changed?'<span class="w-2 h-2 rounded-full bg-amber-500" title="Есть изменения"></span>':''}</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">${g.course}</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">${g.shortSpec}</div>
+          </button>`;
+        }).join('') || '<div class="col-span-full text-center py-8 text-sm text-slate-500">Группы не найдены</div>';
+      }
+      function hasChanges(id) {
+        return (scheduleData[id]?.today || []).some(x => x.status==='replacement' || x.status==='cancelled');
+      }
+      function renderSchedule() {
+        ensureGroup(currentGroup);
+        const container = $('scheduleContainer');
+        const data = scheduleData[currentGroup];
+        const dayNames = currentView==='today' ? ['Сегодня • 17.11.2026'] : DAYS;
+        let html = '';
+        if (currentView==='today') {
+          html += renderDayCard('Сегодня • Вторник, 17 ноября', data.today || [], 'today');
+        } else {
+          const entries = DAYS.filter(day => Array.isArray(data.week[day]) && data.week[day].length);
+          if (!entries.length) {
+            html = `<div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">Для группы ${currentGroup} нет полного недельного расписания в загруженной базе. Проверь общий график или добавь занятия через режим редактирования.</div>`;
+          } else {
+            html = entries.map(day => renderDayCard(day, data.week[day], day)).join('');
+          }
+        }
+        container.innerHTML = html;
+        container.querySelectorAll('[data-edit-day]').forEach(el => el.addEventListener('click', () => openEdit(el.dataset.editDay,Number(el.dataset.editIndex))));
+      }
+      function renderDayCard(title, lessons, dayKey) {
+        const sorted = [...lessons].sort((a,b)=>a.num-b.num);
+        return `<section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm animate-schedule">
+          <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between"><h3 class="font-bold text-sm">${title}</h3><span class="text-xs text-slate-500">${sorted.length} пар(ы)</span></div>
+          <div class="divide-y divide-slate-100 dark:divide-slate-800">
+          ${sorted.length ? sorted.map((l,i)=>`
+            <button type="button" data-edit-day="${dayKey}" data-edit-index="${lessons.indexOf(l)}" class="w-full text-left px-4 py-3 flex gap-3 items-start ${editMode?'hover:bg-amber-50 dark:hover:bg-amber-950/20 cursor-pointer':'cursor-default'}">
+              <div class="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center text-xs font-extrabold ${l.status==='cancelled'?'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300':l.status==='replacement'?'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300':'bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300'}">${l.num}</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2"><span class="font-semibold text-sm ${l.status==='cancelled'?'line-through opacity-70':''}">${escapeHtml(l.subject||'Без названия')}</span>
+                ${l.status==='replacement'?'<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Замена</span>':''}
+                ${l.status==='cancelled'?'<span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300">Отменено</span>':''}</div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">${escapeHtml(l.teacher||'Преподаватель не указан')} ${l.room?' • каб. '+escapeHtml(l.room):''}</div>
+                ${l.note?`<div class="mt-1 text-[11px] text-amber-700 dark:text-amber-300">${escapeHtml(l.note)}</div>`:''}
+              </div>
+              <div class="text-[10px] text-slate-400 shrink-0">${BELLS.find(x=>x.num===l.num)?.start||''}</div>
+            </button>`).join(''):'<div class="px-4 py-8 text-center text-sm text-slate-500">Нет занятий</div>'}
+          </div></section>`;
+      }
+      function escapeHtml(v) {
+        return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+      function openEdit(day,index) {
+        if (!editMode) return;
+        const lesson = day==='today' ? scheduleData[currentGroup].today[index] : scheduleData[currentGroup].week[day][index];
+        $('editDayKey').value = day;
+        $('editIndex').value = index;
+        $('editDaySelect').value = day==='today'?'today':day;
+        $('editPairNum').value = String(lesson.num);
+        $('editStatus').value = lesson.status;
+        $('editSubject').value = lesson.subject||'';
+        $('editTeacher').value = lesson.teacher||'';
+        $('editRoom').value = lesson.room||'';
+        $('editNote').value = lesson.note||'';
+        $('editModalTitle').textContent = 'Редактировать пару';
+        $('deleteLessonBtn').classList.remove('hidden');
+        $('editModal').classList.remove('hidden');
+      }
+      function closeEdit() { $('editModal').classList.add('hidden'); }
+      function renderBells() {
+        $('bellsList').innerHTML = BELLS.map(b=>`<div class="flex items-center justify-between py-3"><span class="font-semibold">${b.num} пара</span><span class="text-slate-500">${b.start} — ${b.end}</span></div>`).join('');
+      }
+      function updateClock() {
+        const now = new Date();
+        $('liveClock').textContent = now.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',weekday:'long'})+' • '+now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+        const mins = now.getHours()*60+now.getMinutes();
+        const active = BELLS.find(b=>mins>=toMins(b.start)&&mins<toMins(b.end));
+        const next = BELLS.find(b=>mins<toMins(b.start));
+        $('bellStatusTitle').textContent = active?`Идёт ${active.num} пара (${active.start} – ${active.end})`:next?`До ${next.num} пары осталось немного (${next.start})`:'Занятия на сегодня закончились';
+      }
+      function toMins(t){const [h,m]=t.split(':').map(Number);return h*60+m;}
+
+      function parseVkPost(text) {
+        const normalized = text.replace(/\r/g,'').replace(/[–—]/g,'-');
+        const ids = GROUPS_CATALOG.map(g=>g.id).sort((a,b)=>b.length-a.length);
+        const lines = normalized.split('\n');
+        const blocks = [];
+        let active = null;
+        for (const raw of lines) {
+          const line = raw.trim();
+          const found = ids.find(id => new RegExp('^'+id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:$|\\s|:)','i').test(line));
+          if (found) {
+            active = {id:found, lessons:[]};
+            blocks.push(active);
+            continue;
+          }
+          if (active && line) active.lessons.push(line);
+        }
+        const updates = {};
+        for (const block of blocks) {
+          const lessons = [];
+          for (const line of block.lessons) {
+            const m = line.match(/(?:^|\s)([1-5])\s*(?:пара)?\s*[-:.)]\s*(.*)$/i);
+            if (!m) continue;
+            const num = Number(m[1]);
+            const rest = m[2].trim();
+            if (!rest) continue;
+            const cancelled = /^(нет|отмена|отменена|не будет)/i.test(rest);
+            const roomMatch = rest.match(/\b(\d{1,2}-\d{1,2}[ШММ]?|\d{2,3}[ШММ]?|с\/з\s*[ШММ]?)\s*$/i);
+            const room = roomMatch ? roomMatch[1] : '';
+            let body = room ? rest.slice(0,roomMatch.index).trim() : rest;
+            const teacherMatch = body.match(/(?:^|\s)([А-ЯЁ][а-яё-]+(?:-[А-ЯЁ][а-яё-]+)?\s+[А-ЯЁ]\.[А-ЯЁ]\.)$/);
+            const teacher = teacherMatch ? teacherMatch[1] : '';
+            const subject = teacher ? body.slice(0,teacherMatch.index).trim() : body;
+            lessons.push({
+              num, status:cancelled?'cancelled':'replacement',
+              subject:cancelled?(rest.startsWith('Нет')?rest:'Нет (отменена)'):subject||rest,
+              teacher:teacher||'—', room:room||'—',
+              note:'Импортировано из поста ВК'
+            });
+          }
+          if (lessons.length) updates[block.id] = lessons;
+        }
+        return updates;
+      }
+      function openVkImport() { $('vkImportModal').classList.remove('hidden'); }
+      function applyVkImport() {
+        const text = $('vkPostTextarea').value.trim();
+        if (!text) { toast('Вставь текст поста из ВК'); return; }
+        const updates = parseVkPost(text);
+        const groups = Object.keys(updates);
+        if (!groups.length) { toast('Не удалось распознать группы и пары'); return; }
+        for (const id of groups) {
+          ensureGroup(id);
+          scheduleData[id].today = updates[id];
+        }
+        saveData();
+        renderSchedule();
+        closeVkImport();
+        toast(`Импортировано: ${groups.length} групп`);
+      }
+      function closeVkImport() { $('vkImportModal').classList.add('hidden'); }
+
+      async function syncVkSchedule() {
+        try {
+          const response = await fetch('./data/latest.json?ts=' + Date.now(), { cache: 'no-store' });
+          if (!response.ok) return;
+          const latest = await response.json();
+          const filename = String(latest.filename || '');
+          if (!/^\\d{2}_\\d{2}_\\d{4}\\.pdf$/i.test(filename) || !latest.text) return;
+          const importedHash = localStorageSafe('ggpk_vk_imported_hash');
+          if (latest.hash && latest.hash === importedHash) return;
+          const updates = parseVkPost(latest.text);
+          const groups = Object.keys(updates);
+          if (!groups.length) {
+            toast('Новый PDF найден, но формат изменений пока не распознан');
+            return;
+          }
+          for (const id of groups) {
+            ensureGroup(id);
+            scheduleData[id].today = updates[id];
+          }
+          saveData();
+          if (latest.hash) save('ggpk_vk_imported_hash', latest.hash);
+          renderSchedule();
+          toast('Обновления из ВК: ' + groups.length + ' групп (' + filename + ')');
+        } catch (e) {
+          console.warn('Автообновление расписания:', e);
+        }
+      }
+
+      $('headerGroupName').textContent = currentGroup;
+      $('headerGroupCourse').textContent = meta(currentGroup).course;
+      $('headerGroupSpec').textContent = meta(currentGroup).shortSpec;
+      $('headerGroupIcon').innerHTML = iconSvg(meta(currentGroup).icon);
+      $('openGroupModalBtn').addEventListener('click',openGroupModal);
+      $('closeGroupModalBtn').addEventListener('click',closeGroupModal);
+      $('groupSearchInput').addEventListener('input',()=>{
+        $('clearSearchBtn').classList.toggle('hidden',!$('groupSearchInput').value);
+        renderGroups();
+      });
+      $('clearSearchBtn').addEventListener('click',()=>{$('groupSearchInput').value='';$('clearSearchBtn').classList.add('hidden');renderGroups();});
+      $('courseFilterTabs').addEventListener('click',e=>{
+        const b=e.target.closest('[data-course]'); if(!b)return;
+        courseFilter=b.dataset.course; renderCourseTabs(); renderGroups();
+      });
+      $('groupModalGrid').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b)selectGroup(b.dataset.group);});
+      $('recentGroupsList').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b)selectGroup(b.dataset.group);});
+      $('tabToday').addEventListener('click',()=>{currentView='today';$('tabToday').className='flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-700 text-brand-600 dark:text-white shadow-sm';$('tabWeek').className='flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400';renderSchedule();});
+      $('tabWeek').addEventListener('click',()=>{currentView='week';$('tabWeek').className='flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-700 text-brand-600 dark:text-white shadow-sm';$('tabToday').className='flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400';renderSchedule();});
+      $('editToggleBtn').addEventListener('click',()=>{editMode=!editMode;$('editBanner').classList.toggle('hidden',!editMode);$('editToggleBtn').classList.toggle('border-amber-400',editMode);renderSchedule();});
+      $('addLessonBtn').addEventListener('click',()=>{
+        $('editDayKey').value='today';$('editIndex').value='-1';$('editDaySelect').value='today';$('editPairNum').value='1';$('editStatus').value='normal';$('editSubject').value='';$('editTeacher').value='';$('editRoom').value='';$('editNote').value='';$('editModalTitle').textContent='Добавить пару';$('deleteLessonBtn').classList.add('hidden');$('editModal').classList.remove('hidden');
+      });
+      $('resetChangesBtn').addEventListener('click',()=>{if(confirm('Сбросить все локальные изменения и восстановить исходное расписание?')){scheduleData=clone(DEFAULT_DATA);saveData();renderSchedule();toast('Исходные данные восстановлены');}});
+      $('openBellsBtn').addEventListener('click',()=>{$('bellsModal').classList.remove('hidden');renderBells();});
+      $('closeBellsBtn').addEventListener('click',()=>$('bellsModal').classList.add('hidden'));
+      $('themeToggleBtn').addEventListener('click',()=>{document.documentElement.classList.toggle('dark');save('ggpk_theme_v1',document.documentElement.classList.contains('dark')?'dark':'light');});
+      if(localStorageSafe('ggpk_theme_v1')==='light')document.documentElement.classList.remove('dark');
+      $('openVkImportBtn').addEventListener('click',openVkImport);
+      $('closeVkImportBtn').addEventListener('click',closeVkImport);
+      $('cancelVkImportBtn').addEventListener('click',closeVkImport);
+      $('applyVkPostBtn').addEventListener('click',applyVkImport);
+      $('fillSampleVkBtn').addEventListener('click',()=>{$('vkPostTextarea').value='ТАМ-26т\n1 пара — Нет\n4 пара — ОП.04 Материаловедение Коваль Н.Н. 1-6М\n\nСП-26т\n1 пара — Нет\n4 пара — ОУД.03 Математика Шагаева Т.Н. 201М';});
+      $('restoreDefault1711Btn').addEventListener('click',()=>{scheduleData=clone(DEFAULT_DATA);saveData();renderSchedule();toast('Исходная база загружена');});
+      $('editLessonForm').addEventListener('submit',e=>{
+        e.preventDefault();
+        const day=$('editDayKey').value;
+        const index=Number($('editIndex').value);
+        const target=day==='today'?'today':$('editDaySelect').value;
+        const item={num:Number($('editPairNum').value),status:$('editStatus').value,subject:$('editSubject').value.trim()||'Без названия',teacher:$('editTeacher').value.trim(),room:$('editRoom').value.trim(),note:$('editNote').value.trim()};
+        ensureGroup(currentGroup);
+        const arr=target==='today'?scheduleData[currentGroup].today:(scheduleData[currentGroup].week[target] ||= []);
+        if(index>=0 && target===day) arr[index]=item; else arr.push(item);
+        saveData();closeEdit();renderSchedule();toast('Изменения сохранены');
+      });
+      $('deleteLessonBtn').addEventListener('click',()=>{
+        const day=$('editDayKey').value,index=Number($('editIndex').value);
+        if(index>=0){if(day==='today')scheduleData[currentGroup].today.splice(index,1);else scheduleData[currentGroup].week[day].splice(index,1);saveData();closeEdit();renderSchedule();toast('Пара удалена');}
+      });
+      $('closeEditModalBtn').addEventListener('click',closeEdit);
+      $('cancelEditBtn').addEventListener('click',closeEdit);
+      ['groupModal','bellsModal','editModal','vkImportModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)$(id).classList.add('hidden');}));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')['groupModal','bellsModal','editModal','vkImportModal'].forEach(id=>$(id).classList.add('hidden'));});
+      updateClock();setInterval(updateClock,30000);
+      renderSchedule();
+      renderBells();
+      setTimeout(syncVkSchedule, 700);
+    });
+    </script>
+</body>
+</html>
