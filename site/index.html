@@ -1508,29 +1508,39 @@
 
       function parseVkPost(text) {
         const ids = GROUPS_CATALOG.map(g=>g.id).sort((a,b)=>b.length-a.length);
-        const esc = value => value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
         const updates = {}; let active = null; let lastLesson = null;
         const lines = text.replace(/\r/g,'').replace(/[–—]/g,'-').split('\n');
         for (const raw of lines) {
           const line = raw.trim(); if (!line) continue;
-          const group = ids.find(id => new RegExp('^'+esc(id)+'(?:\\s+|$)','i').test(line));
-          if (group) { active=group; updates[active] ||= []; lastLesson=null; const tail=line.slice(group.length).trim(); if(tail) processLesson(tail); continue; }
+          const upper = line.toUpperCase();
+          const group = ids.find(id => upper === id.toUpperCase() || upper.startsWith(id.toUpperCase() + ' '));
+          if (group) {
+            active=group; updates[active] ||= []; lastLesson=null;
+            const tail=line.slice(group.length).trim(); if(tail) processLesson(tail);
+            continue;
+          }
           if (active) processLesson(line);
         }
         function processLesson(line) {
-          const m=line.match(/^([1-5])(?:\\s+пара)?\\s+(.*)$/i);
+          const m=line.match(/^([1-5])(?:\s+пара)?\s+(.*)$/i);
           if(m) {
             const num=Number(m[1]), rest=m[2].trim(); if(!rest)return;
             const cancelled=/^(нет|отмена|отменена|не будет)/i.test(rest);
-            const rm=rest.match(/(?:^|\\s)(\\d{1,2}-\\d{1,2}[ШМ]?|\\d{2,3}[ШМ]?|с\\/з\\s*[ШМ]?)\\s*$/i);
-            const room=rm?rm[1].trim():''; let body=room?rest.slice(0,rm.index).trim():rest;
-            const tm=body.match(/(?:^|\\s)([А-ЯЁ][а-яё-]+(?:-[А-ЯЁ][а-яё-]+)?\\s+[А-ЯЁ]\\.[А-ЯЁ]\\.)$/);
+            const rm=rest.match(/(?:^|\s)(\d{1,2}-\d{1,2}[ШМ]?|\d{2,3}[ШМ]?|с\/з\s*[ШМ]?)\s*$/i);
+            const room=rm?rm[1].trim():''; const body=room?rest.slice(0,rm.index).trim():rest;
+            const tm=body.match(/(?:^|\s)([А-ЯЁ][а-яё-]+(?:-[А-ЯЁ][а-яё-]+)?\s+[А-ЯЁ]\.[А-ЯЁ]\.)$/);
             const teacher=tm?tm[1].trim():''; const subject=teacher?body.slice(0,tm.index).trim():body;
             lastLesson={num,status:cancelled?'cancelled':'replacement',subject:cancelled?(rest.startsWith('Нет')?rest:'Нет (отменена)'):(subject||rest),teacher:teacher||'—',room:room||'—',note:'Изменение из официального PDF ВК'};
             updates[active].push(lastLesson);
-          } else if(lastLesson && !/^(группа|№ пары|наименование|ф\\.и\\.о\\.|ауд\\.|занятия|изменения|расписание|на \\d)/i.test(line)) { lastLesson.subject=(lastLesson.subject+' '+line).trim(); }
+          } else if(lastLesson && !/^(группа|№ пары|наименование|ф\.и\.о\.|ауд\.|занятия|изменения|расписание|на \d)/i.test(line)) {
+            lastLesson.subject=(lastLesson.subject+' '+line).trim();
+          }
         }
-        for(const id of Object.keys(updates)){const seen=new Set();updates[id]=updates[id].filter(x=>{if(seen.has(x.num))return false;seen.add(x.num);return true;});if(!updates[id].length)delete updates[id];}
+        for(const id of Object.keys(updates)) {
+          const seen=new Set();
+          updates[id]=updates[id].filter(item=>{if(seen.has(item.num))return false;seen.add(item.num);return true;});
+          if(!updates[id].length)delete updates[id];
+        }
         return updates;
       }
       function openVkImport() { $('vkImportModal').classList.remove('hidden'); }
