@@ -6,6 +6,7 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import fitz
@@ -91,8 +92,21 @@ def main():
             print(f"No dated PDF attachments found in latest 50 wall posts; PDF attachments seen: {pdf_seen}.")
             return 0
 
-        candidates.sort(key=lambda row: (row[0], row[1]), reverse=True)
-        schedule_timestamp, post_timestamp, post, filename, pdf_url = candidates[0]
+        # Prefer the PDF for today's college-local date. VK may publish tomorrow's
+        # timetable today, so choosing the greatest filename date can hide today's changes.
+        college_today = datetime.now(ZoneInfo("Europe/Moscow")).date()
+        today_candidates = [row for row in candidates
+                            if datetime.fromtimestamp(row[0], timezone.utc).date() == college_today]
+        if today_candidates:
+            chosen_pool = today_candidates
+        else:
+            # If no PDF is dated today, use the nearest upcoming schedule date;
+            # never let a far-future attachment replace today's schedule.
+            upcoming = [row for row in candidates
+                        if datetime.fromtimestamp(row[0], timezone.utc).date() > college_today]
+            chosen_pool = upcoming if upcoming else candidates
+        chosen_pool.sort(key=lambda row: (row[0], row[1]), reverse=False if today_candidates else True)
+        schedule_timestamp, post_timestamp, post, filename, pdf_url = chosen_pool[0]
         downloaded = requests.get(pdf_url, timeout=60, headers={"User-Agent": "GGPK-Schedule/1.0"})
         downloaded.raise_for_status()
         content = downloaded.content
